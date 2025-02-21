@@ -42,11 +42,13 @@ const attributeMapping = {
 
 // CSV ATTRIBUTES DOWNLOAD
 
+const BASE_URL = 'http://49.12.13.128';
+
 // Function to download CSV
 async function downloadCSV(featureId) {
     try {
         // Fetch the GeoJSON data again to ensure it's up-to-date
-        const response = await fetch('http://49.12.13.128:8080/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson');
+        const response = await fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson`);
         const data = await response.json();
 
         // Find the feature by ID
@@ -103,7 +105,7 @@ function shouldIncludeAttribute(attribute, value) {
 // CSV ATTRIBUTES DOWNLOAD
 
 // Fetch GeoJSON data from GeoServer WFS using the Fetch API
-fetch('http://49.12.13.128/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson')
+fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson`)
     .then(response => response.json())
     .then(data => {
         // Create GeoJSON layer with custom popup
@@ -293,7 +295,7 @@ legend.addTo(map);
 async function downloadGeoJSON(featureId) {
     try {
         // Fetch the GeoJSON data again to ensure it's up-to-date
-        const response = await fetch('http://49.12.13.128:8080/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson');
+        const response = await fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson`);
         const data = await response.json();
 
         // Find the feature by ID
