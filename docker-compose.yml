@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    container_name: pepadb_postgres
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - '${POSTGRES_PORT}:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d
+      - ./postgres/data:/docker-entrypoint-initdb.d/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - pepadb_net
+
+  geoserver:
+    build: ./geoserver
+    container_name: pepadb_geoserver
+    environment:
+      - GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER}
+      - GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD}
+      - INITIAL_MEMORY=${INITIAL_MEMORY}
+      - MAXIMUM_MEMORY=${MAXIMUM_MEMORY}
+      - GEOSERVER_DATA_DIR=/opt/geoserver_data
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    ports:
+      - '${GEOSERVER_PORT}:8080'
+    volumes:
+      - geoserver_data:/opt/geoserver_data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - pepadb_net
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8080/geoserver/web/']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  postgres_data:
+    name: pepadb_postgres_data
+  geoserver_data:
+    name: pepadb_geoserver_data
+
+networks:
+  pepadb_net:
+    name: pepadb_network
