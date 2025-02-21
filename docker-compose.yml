@@ -48,6 +48,21 @@ services:
       retries: 3
       start_period: 60s
 
+  nginx:
+    build: ./nginx
+    container_name: pepadb_nginx
+    ports:
+      - '80:80'
+    depends_on:
+      - geoserver
+    networks:
+      - pepadb_net
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
 volumes:
   postgres_data:
     name: pepadb_postgres_data
