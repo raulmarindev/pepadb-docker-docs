@@ -9,7 +9,6 @@ docker-compose.override.yml
 
 # PostgreSQL
 *.dump
-*.sql
 *.backup
 postgres_data/
 postgres/data/*.csv
