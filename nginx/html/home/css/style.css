@@ -823,3 +823,69 @@ nav.fill ul li a:hover:after {
   height: 100%;
   color: #666;
 }
+
+/* Add these carousel styles */
+.carousel {
+  margin-top: 56px;
+  /* Account for fixed navbar */
+}
+
+.carousel-item {
+  transition: transform .4s ease-in-out;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Responsive carousel heights */
+@media (max-width: 480px) {
+  .carousel-item {
+    height: 300px;
+  }
+
+  .carousel-item img {
+    height: 100%;
+  }
+
+  .carousel-caption {
+    padding: 10px;
+  }
+
+  .carousel-caption p {
+    font-size: 30px !important;
+    margin-bottom: 0;
+  }
+
+  .carousel-caption p+p {
+    font-size: 16px !important;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .carousel-item {
+    height: 400px;
+  }
+
+  .carousel-item img {
+    height: 100%;
+  }
+}
+
+/* Smooth transitions */
+.carousel-fade .carousel-item {
+  transition: opacity .4s ease;
+}
+
+.carousel-fade .carousel-item.active,
+.carousel-fade .carousel-item-next.carousel-item-start,
+.carousel-fade .carousel-item-prev.carousel-item-end {
+  opacity: 1;
+}
+
+.carousel-fade .active.carousel-item-start,
+.carousel-fade .active.carousel-item-end {
+  opacity: 0;
+}
