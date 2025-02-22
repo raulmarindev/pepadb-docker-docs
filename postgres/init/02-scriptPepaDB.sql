@@ -165,3 +165,14 @@ SELECT SUM (n_items) FROM pepadb.database_table;
 
 --Grant necessary permissions to pepadb user
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA pepadb TO pepadb; 
+
+CREATE OR REPLACE FUNCTION pepadb.get_frequency_table() 
+RETURNS text AS $$
+BEGIN
+    RETURN (
+        SELECT json_agg(row_to_json(database_table))::text
+        FROM pepadb.database_table
+        WHERE database_table.id IS NOT NULL
+    );
+END;
+$$ LANGUAGE plpgsql;
