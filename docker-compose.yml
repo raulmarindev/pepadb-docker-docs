@@ -53,6 +53,9 @@ services:
     container_name: pepadb_nginx
     ports:
       - '80:80'
+      - '443:443'
+    volumes:
+      - ./nginx/certs:/etc/nginx/certs
     depends_on:
       - geoserver
     networks:
