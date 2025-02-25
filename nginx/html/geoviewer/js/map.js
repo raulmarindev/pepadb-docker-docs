@@ -1,7 +1,24 @@
-// Initialize the map
+// Initialize the map with default view settings
 const map = L.map('map', {
-    minZoom: 4, // Set your desired minimum zoom level
+    minZoom: 4,
+    center: [47.169, 9.355], // Default center point in Europe
+    zoom: 5 // Default zoom level
 });
+
+// Add loading indicator control
+const loadingControl = L.Control.extend({
+    options: {
+        position: 'topright'
+    },
+    onAdd: function () {
+        const container = L.DomUtil.create('div', 'loading-control');
+        container.id = 'loading-indicator';
+        container.style.display = 'none';
+        container.innerHTML = '<div class="spinner"></div> Loading data...';
+        return container;
+    }
+});
+map.addControl(new loadingControl());
 
 // OSM BASEMAP
 // Add an OSM basemap
@@ -42,7 +59,7 @@ const attributeMapping = {
 
 // CSV ATTRIBUTES DOWNLOAD
 
-const BASE_URL = 'http://49.12.13.128';
+const BASE_URL = 'https://49.12.13.128';
 
 // Function to download CSV
 async function downloadCSV(featureId) {
@@ -104,10 +121,66 @@ function shouldIncludeAttribute(attribute, value) {
 
 // CSV ATTRIBUTES DOWNLOAD
 
+// Show loading indicator
+function showLoading() {
+    document.getElementById('loading-indicator').style.display = 'block';
+}
+
+// Hide loading indicator
+function hideLoading() {
+    document.getElementById('loading-indicator').style.display = 'none';
+}
+
+// Function to handle data loading errors
+function handleDataLoadError(error) {
+    console.error('Error loading data:', error);
+    hideLoading();
+
+    // Determine specific error message
+    let errorMessage = 'Unable to load data. ';
+
+    if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
+        errorMessage += 'Cannot connect to the server. Please check your internet connection or try again later.';
+    } else if (error.message.includes('NetworkError')) {
+        errorMessage += 'Network error occurred. This might be due to CORS policy or server configuration.';
+    } else if (error.message.includes('HTTP error!')) {
+        errorMessage += 'Server returned an error. Please verify the GeoServer service is running.';
+    } else {
+        errorMessage += 'An unexpected error occurred. Please try again later.';
+    }
+
+    // Show error message to user
+    const errorControl = L.control({ position: 'topright' });
+    errorControl.onAdd = function () {
+        const div = L.DomUtil.create('div', 'error-message');
+        div.innerHTML = `<div class="alert alert-warning" role="alert">
+            ${errorMessage}
+            <br><small class="text-muted">Technical details: ${error.message}</small>
+        </div>`;
+        return div;
+    };
+    errorControl.addTo(map);
+}
+
 // Fetch GeoJSON data from GeoServer WFS using the Fetch API
-fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson`)
-    .then(response => response.json())
+showLoading();
+fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=pepadb%3Astructures_rawmaterial&maxFeatures=1000000&outputFormat=application%2Fjson`, {
+    method: 'GET',
+    headers: {
+        'Accept': 'application/json'
+    },
+    mode: 'cors' // Explicitly state we want CORS
+})
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
+        }
+        return response.json();
+    })
     .then(data => {
+        if (!data || !data.features) {
+            throw new Error('Invalid data format received from server');
+        }
         // Create GeoJSON layer with custom popup
         geoJSONLayer = L.geoJSON(data, {
             pointToLayer: function (feature, latlng) {
@@ -121,26 +194,16 @@ fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFea
                 });
             },
             onEachFeature: function (feature, layer) {
-                // Customize the popup content
                 const popupContent = createPopupContent(feature);
-
-                // Bind the popup to the layer
                 layer.bindPopup(popupContent);
             }
-        });
+        }).addTo(map);
 
-        // Add GeoJSON layer to the map
-        geoJSONLayer.addTo(map);
-
-        // MAP SPATIAL EXTENSION
-
-        // Set specific bounds for the map (replace with your desired bounding box)
-        const specificBounds = [[35.17939758300781, -9.6222562789917], [59.15874481201172, 28, 332965850830078]];
-        map.fitBounds(specificBounds);
-
-        // MAP SPATIAL EXTENSION
-
-        // SEARCH BOX
+        // Set map bounds if data is available
+        if (data.features && data.features.length > 0) {
+            const bounds = [[35.17939758300781, -9.6222562789917], [59.15874481201172, 28.332965850830078]];
+            map.fitBounds(bounds);
+        }
 
         // Add search box
         const searchControl = new L.Control.Search({
@@ -148,20 +211,17 @@ fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFea
             propertyName: 'structure',
             marker: false,
             moveToLocation: function (latlng, title, map) {
-                map.setView(latlng, 15); // Set the zoom level as needed
+                map.setView(latlng, 15);
             },
-            // Set a custom placeholder text
             textPlaceholder: 'Search by archaeological structure...',
             filterData: function (text, records) {
                 const filteredRecords = {};
-
                 Object.keys(records).forEach(key => {
                     const record = records[key];
                     if (key.toLowerCase().includes(text.toLowerCase())) {
                         filteredRecords[key] = record;
                     }
                 });
-
                 return filteredRecords;
             }
         });
@@ -171,10 +231,9 @@ fetch(`${BASE_URL}/geoserver/pepadb/ows?service=WFS&version=1.0.0&request=GetFea
         });
 
         map.addControl(searchControl);
-
-
+        hideLoading();
     })
-    .catch(error => console.error('Error fetching WFS data:', error));
+    .catch(handleDataLoadError);
 
 // SEARCH BOX
 
