@@ -1,6 +1,6 @@
 /* Font imports */
 @import url('https://fonts.cdnfonts.com/css/nasalization-2');
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@100&display=swap');
 
 /* Base styles */
@@ -13,22 +13,10 @@ body {
   width: auto;
 }
 
-/* Text justify replacement for Bootstrap 5 */
-.text-justify {
-  text-align: justify !important;
-}
-
 /* Navbar: https://codepen.io/aravindvakil/pen/KGOObw/*/
+
 .custom_nav {
   background-color: #3c3c3b;
-}
-
-.navbar-nav {
-  margin-left: auto;
-}
-
-.nav-item {
-  padding: 0 10px;
 }
 
 .fa-x-twitter {
@@ -43,11 +31,14 @@ body {
   color: #c5c5c5;
 }
 
+
 .fa-linkedin-in:hover {
   color: #c5c5c5;
 }
 
+
 /* NAVIGATION */
+
 nav ul {
   list-style: none;
   text-align: center;
@@ -78,6 +69,7 @@ nav ul li a:hover {
   color: ghostwhite;
   /* font-weight: 700; */
 }
+
 
 /* stroke */
 nav.stroke ul li a,
@@ -127,17 +119,6 @@ nav.fill ul li a:hover:after {
   opacity: 1;
 }
 
-/* Carousel adjustments */
-.carousel-item {
-  max-height: 600px;
-  overflow: hidden;
-}
-
-.carousel-item img {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-}
 
 /* ABOUT PEPAdb/*/
 .about {
@@ -148,6 +129,17 @@ nav.fill ul li a:hover:after {
   padding-bottom: 15px;
 }
 
+@media only screen and (max-width: 480px) {
+  .about {
+    padding: 0;
+  }
+
+  .about .container .heading .text-justify {
+    padding: 2px;
+    margin: 2px;
+  }
+}
+
 .about .heading p {
   font-size: 25px;
   font-weight: 400;
@@ -155,15 +147,9 @@ nav.fill ul li a:hover:after {
   color: #000000;
   margin: 20px 60px;
   padding: 0;
-  text-align: justify;
 }
 
 @media only screen and (max-width: 480px) {
-  .about .container .heading .text-justify {
-    padding: 2px;
-    margin: 2px;
-  }
-
   .about .heading p {
     font-size: 12px;
   }
@@ -181,7 +167,9 @@ nav.fill ul li a:hover:after {
   }
 }
 
+
 /* numbers /*/
+
 .numbers-area {
   margin-top: -80px;
   position: relative;
@@ -211,7 +199,9 @@ nav.fill ul li a:hover:after {
   font-size: 20px;
 }
 
+
 /* APP-DATA-MODAL-GEOSERVICE /*/
+
 .container-appdata {
   position: relative;
   display: flex;
@@ -220,6 +210,7 @@ nav.fill ul li a:hover:after {
   align-items: center;
   gap: 100px 70px;
   padding: 70px 10px;
+
 }
 
 .container-appdata .card {
@@ -234,10 +225,12 @@ nav.fill ul li a:hover:after {
   border-radius: 20px;
   transition: 0.5s;
   box-shadow: 0 35px 80px rgba(0, 0, 0, 0.15);
+
 }
 
 .container-appdata .card:hover {
   height: 335px;
+
 }
 
 .container-appdata .card .img-fluid {
@@ -265,6 +258,7 @@ nav.fill ul li a:hover:after {
   left: 0;
   width: 100%;
   height: 100%;
+
 }
 
 .container-appdata .card .content {
@@ -316,15 +310,18 @@ nav.fill ul li a:hover:after {
 }
 
 .container-appdata .card .content a:hover {
+
   color: #000000;
   background-color: #c4c4c4;
 }
+
 
 @media (max-width: 480px) {
   .container-appdata .card {
     width: 230px;
     border-radius: 15px;
   }
+
 
   .container-appdata .card .img-fluid {
     width: 185px;
@@ -341,10 +338,10 @@ nav.fill ul li a:hover:after {
 }
 
 /* METADATA /*/
+
 .section-meta {
   position: relative;
   padding: 3rem 0;
-  background-color: #f9f9f9;
 }
 
 .button-meta {
@@ -359,7 +356,6 @@ nav.fill ul li a:hover:after {
   font-size: 0.7em;
   cursor: pointer;
   transition: 0.3s ease;
-  text-decoration: none;
 }
 
 .button-meta:hover {
@@ -403,7 +399,7 @@ nav.fill ul li a:hover:after {
 }
 
 .download-card a.button {
-  text-decoration: none !important;
+  text-decoration: none;
 }
 
 @media (min-width: 700px) {
@@ -547,7 +543,9 @@ nav.fill ul li a:hover:after {
   opacity: 1;
 }
 
+
 /* TEAM */
+
 #role-team-sub {
   color: #000;
   font-size: 1rem;
@@ -556,6 +554,7 @@ nav.fill ul li a:hover:after {
 
 .container-team {
   font-family: "Roboto Mono", sans-serif;
+
 }
 
 #name-team {
@@ -621,6 +620,7 @@ nav.fill ul li a:hover:after {
   }
 }
 
+
 @media only screen and (min-width: 1200px) {
   #name-team {
     font-size: 2rem;
@@ -636,18 +636,22 @@ nav.fill ul li a:hover:after {
 }
 
 /* Carousel funding  /*/
+
+
 .carousel-fund {
   background: #ffffff;
   padding-top: 20px;
   padding-bottom: 30px;
   width: 70%;
   margin: auto;
+
 }
 
 .carousel-fund img {
   display: block;
   height: 80px;
   margin-right: 80px;
+
 }
 
 @media screen and (min-width: 768px) {
@@ -658,7 +662,11 @@ nav.fill ul li a:hover:after {
 
 /* Media  /*/
 
+
+
+
 /* Contact  /*/
+
 .container-cont {
   background: #f9f9f9;
   height: auto;
@@ -724,6 +732,7 @@ nav.fill ul li a:hover:after {
   opacity: 1;
 }
 
+
 @media screen and (max-width:800px) {
   .contact-info {
     flex-direction: column;
@@ -737,6 +746,7 @@ nav.fill ul li a:hover:after {
 }
 
 /* FOOTER HOVER ICONS/*/
+
 .fa-creative-commons {
   color: #3c3c3b !important;
 }
@@ -782,6 +792,7 @@ nav.fill ul li a:hover:after {
 }
 
 /* Arrow Back to top/*/
+
 .go-top {
   position: fixed;
   bottom: 5.5em;
@@ -883,29 +894,4 @@ nav.fill ul li a:hover:after {
 .carousel-fade .active.carousel-item-start,
 .carousel-fade .active.carousel-item-end {
   opacity: 0;
-}
-
-/* Footer adjustments */
-#container-logos-footer {
-  min-height: 200px;
-  padding: 30px 0;
-}
-
-.container-fluid.text-center.text-dark {
-  padding: 20px 0;
-}
-
-/* Carousel adjustments */
-/* Media query for extra small devices */
-@media (max-width: 576px) {
-  .carouselExampleIndicators {
-    max-height: 280px;
-  }
-}
-
-/* Media query for small devices */
-@media (min-width: 576px) and (max-width: 768px) {
-  .carouselExampleIndicators {
-    max-height: 380px;
-  }
 }
