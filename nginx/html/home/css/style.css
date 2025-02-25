@@ -894,3 +894,18 @@ nav.fill ul li a:hover:after {
 .container-fluid.text-center.text-dark {
   padding: 20px 0;
 }
+
+/* Carousel adjustments */
+/* Media query for extra small devices */
+@media (max-width: 576px) {
+  .carouselExampleIndicators {
+    max-height: 280px;
+  }
+}
+
+/* Media query for small devices */
+@media (min-width: 576px) and (max-width: 768px) {
+  .carouselExampleIndicators {
+    max-height: 380px;
+  }
+}
