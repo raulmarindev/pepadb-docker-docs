@@ -31,14 +31,14 @@ if [ -n "${GEOSERVER_ADMIN_USER}" ] && [ -n "${GEOSERVER_ADMIN_PASSWORD}" ]; the
 <?xml version="1.0" encoding="UTF-8"?>
 <userRegistry version="1.0" xmlns="http://www.geoserver.org/security/users">
   <users>
-    <user enabled="true" name="${GEOSERVER_ADMIN_USER}" password="plain:${GEOSERVER_ADMIN_PASSWORD}"/>
+    <user enabled="true" name="${GEOSERVER_ADMIN_USER}" password="crypt1:${GEOSERVER_ADMIN_PASSWORD}"/>
   </users>
   <groups/>
 </userRegistry>
 EOF
     else
         # Update existing users.xml
-        sed -i "s|<user enabled=\".*\" name=\".*\" password=\".*\"/>|<user enabled=\"true\" name=\"${GEOSERVER_ADMIN_USER}\" password=\"plain:${GEOSERVER_ADMIN_PASSWORD}\"/>|" "${USERS_XML}"
+        sed -i "s|<user enabled=\".*\" name=\".*\" password=\".*\"/>|<user enabled=\"true\" name=\"${GEOSERVER_ADMIN_USER}\" password=\"crypt1:${GEOSERVER_ADMIN_PASSWORD}\"/>|" "${USERS_XML}"
     fi
 
     # Update role assignments

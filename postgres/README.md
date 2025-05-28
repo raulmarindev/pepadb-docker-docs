@@ -37,73 +37,95 @@ The database uses a schema named `pepadb` and contains the following tables:
 
 ### Primary Tables
 
-1. **sites**
+1. **full_joint** (Combined sites + structures)
 
-   - `id` (NUMERIC, PK): Site identifier
-   - `site` (VARCHAR): Site name
-
-2. **structures**
-
-   - `id` (VARCHAR, PK): Structure identifier
-   - `id_site` (NUMERIC, FK): Reference to sites.id
-   - `structure` (VARCHAR): Structure name
-   - `country` (VARCHAR): Country
-   - `adm1` (VARCHAR): Administrative level 1
-   - `adm2` (VARCHAR): Administrative level 2
-   - `millennium` (VARCHAR): Millennium classification
-   - `struc_type` (VARCHAR): Structure type
+   - `id_site` (NUMERIC, PK): Site identifier
+   - `id_structure` (VARCHAR): Structure identifier
+   - `id_context` (NUMERIC): Context identifier
+   - `Site` (VARCHAR): Site name
+   - `Structure` (VARCHAR): Structure name
+   - `Admin0` (VARCHAR): Country
+   - `admin1` (VARCHAR): Administrative level 1
+   - `admin2` (VARCHAR): Administrative level 2
    - `x_coord` (NUMERIC): Longitude
    - `y_coord` (NUMERIC): Latitude
-   - `geom` (GEOMETRY): PostGIS Point geometry
+   - `SPD` (VARCHAR): Date range
+   - `Type` (VARCHAR): Structure type
+   - `geom_point` (GEOMETRY): PostGIS Point geometry
 
-3. **records**
+2. **context**
+
+   - `id_context` (NUMERIC, PK): Context identifier
+   - `id_site` (NUMERIC, FK): Reference to full_joint.id_site
+   - `Contexto` (VARCHAR): Context description
+   - `NMI_context` (NUMERIC): Number of individuals
+   - `Sexo` (VARCHAR): Sex determination
+   - `Edad` (VARCHAR): Age determination
+
+3. **recsha** (Detailed artifact records)
+
    - `id_inv` (VARCHAR, PK): Inventory identifier
-   - `id_structure` (VARCHAR, FK): Reference to structures.id
+   - `id_site` (NUMERIC, FK): Reference to full_joint.id_site
+   - `id_context` (NUMERIC, FK): Reference to context.id_context
    - `type` (VARCHAR): Artifact type
-   - `raw_material` (VARCHAR): Raw material
+   - `raw.material` (VARCHAR): Raw material
+   - `museum` (VARCHAR): Museum location
+   - `decorated` (BOOLEAN): Decoration presence
+   - Physical measurements (height, width, weight, etc.)
+
+4. **radiocarbon**
+
+   - `id_radiocarbon` (VARCHAR, PK): Dating sample identifier
+   - `id_site` (NUMERIC, FK): Reference to full_joint.id_site
+   - `C14-BP` (NUMERIC): Radiocarbon age
+   - `C14-SD` (NUMERIC): Standard deviation
+   - `mat` (VARCHAR): Material dated
+   - `taxa` (VARCHAR): Taxonomic identification
+
+5. **xrf** (Elemental analysis)
+
+   - `Name` (VARCHAR, PK): Analysis identifier
+   - `Inv. Pieza` (VARCHAR, FK): Reference to recsha.id_inv
+   - Elemental composition (Mg, Al, Si, Fe, etc.)
+   - `Materia Prima` (VARCHAR): Material type
 
 ### Derived Tables
 
-4. **struc_record**
+6. **contingency_table**
 
-   - Cross-join between structures and records
-   - Contains all fields from both tables
-
-5. **contingency_table**
-
-   - Pivot table showing frequency of raw materials by structure
+   - Pivot table showing frequency of raw materials by site
    - Used by the GeoViewer application
 
-6. **database_table**
+7. **database_table**
    - Frequency table for the database interface
    - Used by the Database application
 
 ## Entity Relationship Diagram
 
 ```
-┌───────────┐       ┌───────────┐       ┌───────────┐
-│           │       │           │       │           │
-│   sites   │◄──────┤ structures│◄──────┤  records  │
-│           │       │           │       │           │
-└───────────┘       └───────────┘       └───────────┘
-                          │                   │
-                          │                   │
-                          ▼                   │
-                    ┌───────────┐            │
-                    │           │            │
-                    │struc_record│◄───────────┘
-                    │           │
-                    └───────────┘
-                          │
-                          │
-          ┌───────────────┴───────────────┐
-          │                               │
-          ▼                               ▼
-    ┌───────────┐                   ┌───────────┐
-    │           │                   │           │
-    │contingency│                   │ database  │
-    │  _table   │                   │  _table   │
-    └───────────┘                   └───────────┘
+┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+│             │       │             │       │             │
+│ full_joint  │◄──────┤   context   │◄──────┤   recsha    │
+│ (sites+     │       │             │       │ (artifacts) │
+│ structures) │       │             │       │             │
+└─────────────┘       └─────────────┘       └─────────────┘
+       │                     │                     │
+       │                     │                     │
+       ▼                     ▼                     ▼
+┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+│             │       │             │       │             │
+│ radiocarbon │       │contingency_ │       │     xrf     │
+│             │       │   table     │       │             │
+│             │       │             │       │             │
+└─────────────┘       └─────────────┘       └─────────────┘
+                             │
+                             ▼
+                      ┌─────────────┐
+                      │             │
+                      │ database_   │
+                      │   table     │
+                      │             │
+                      └─────────────┘
 ```
 
 ## Configuration
@@ -141,33 +163,51 @@ The initialization process:
 
 The `data/` directory contains CSV files that are imported during initialization:
 
-- `structures.csv`: Contains archaeological structures with spatial coordinates
-- `sites.csv`: Contains archaeological sites
-- `records.csv`: Contains individual archaeological records/items
+- `full_joint.csv`: Contains combined sites and structures with spatial coordinates
+- `context.csv`: Contains archaeological context information
+- `recsha.csv`: Contains detailed individual archaeological records/items
+- `radiocarbon.csv`: Contains radiocarbon and dating data
+- `xrf.csv`: Contains elemental analysis data
 
 ### CSV File Format
 
-#### structures.csv
+#### full_joint.csv
 
 ```
-id,id_site,structure,country,adm1,adm2,millennium,struc_type,x_coord,y_coord
-STR001,1,Example Structure,Spain,Andalusia,Seville,3rd BCE,Burial,-5.9731,37.3828
+id_site,id_structure,id_context,Site,Structure,Admin0,admin1,admin2,x_coord,y_coord,SPD,Type
+1,CNS4008,1,Adabrock,Cova da Moura,Portugal,Lisboa,Torres Vedras,-9.396378,39.075498,4000-2000,Natural cave
 ...
 ```
 
-#### sites.csv
+#### context.csv
 
 ```
-id,site
-1,Example Site
+id_context,id_site,id_structure,Contexto,NMI_context,Sexo,Edad
+1,1,CNS4008,Individual burial context,1,Female,Adult
 ...
 ```
 
-#### records.csv
+#### recsha.csv
 
 ```
-id_inv,id_structure,type,raw_material
-INV001,STR001,Bead,Amber
+id_inv,id_site,id_context,type,raw.material,museum,decorated,height.max,width.max
+MMT2263-SN2,1,1,Bead,Shell,Museu Nacional,FALSE,5.2,4.1
+...
+```
+
+#### radiocarbon.csv (semicolon-delimited)
+
+```
+id_radiocarbon;id_site;id_structure;id_context;C14-BP;C14-SD;mat;taxa
+GrN-12685;1;CNS4008;1;6770;70;Wood/Charcoal;
+...
+```
+
+#### xrf.csv (semicolon-delimited)
+
+```
+Name;Inv. Pieza;Site;Mg;Al;Si;Fe;Materia Prima;Museum
+TOP-94_297;MMT2263-SN2;Cova da Moura;0;33.0049;24.8305;0.0842;Shell;Museu Nacional
 ...
 ```
 
