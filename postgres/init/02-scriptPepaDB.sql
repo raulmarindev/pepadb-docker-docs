@@ -70,7 +70,7 @@ CREATE TABLE pepadb.recsha (
     id_inv VARCHAR,
     "id_museum.x" VARCHAR,
     "Structure.x" VARCHAR,
-    "id_structure.x" VARCHAR,
+    "id_structure.x" NUMERIC,
     id_site NUMERIC,
     id_context NUMERIC,
     published BOOLEAN,
@@ -101,21 +101,21 @@ CREATE TABLE pepadb.recsha (
     UNIQUE(id_inv, id_site, id_context)
 );
 
--- 5. XRF TABLE (Complete elemental analysis - 206 columns)
+-- 5. XRF TABLE (Complete elemental analysis - matching actual CSV structure)
 CREATE TABLE pepadb.xrf (
-    Name NUMERIC PRIMARY KEY,
-    "Inv. Pieza" NUMERIC,
+    Name VARCHAR PRIMARY KEY,
+    "Inv. Pieza" VARCHAR,
     Site VARCHAR,
-    PK_coord NUMERIC,
+    PK_coord VARCHAR,
     Publicada BOOLEAN,
     TIPO VARCHAR,
-    "Date HALO" DATE,
+    "Date HALO" VARCHAR,
     "INV. HALO" VARCHAR,
     "HALO 1" VARCHAR,
     "HALO 2" VARCHAR,
     "HALO 3" VARCHAR,
     "HALO 4" VARCHAR,
-    XRD_code NUMERIC,
+    XRD_code VARCHAR,
     XRD_path VARCHAR,
     XRD_MIN_ VARCHAR,
     XRD_MIN_2 VARCHAR,
@@ -127,107 +127,109 @@ CREATE TABLE pepadb.xrf (
     Raman VARCHAR,
     ID_XMET VARCHAR,
     Method VARCHAR,
-    "Date XRF" DATE,
-    "Time" TIME,
-    Duration NUMERIC,
-    Mg NUMERIC, "Mg_err" NUMERIC,
-    Al NUMERIC, "Al_err" NUMERIC,
-    Si NUMERIC, "Si_err" NUMERIC,
-    P NUMERIC, "P_err" NUMERIC,
-    S NUMERIC, "S_err" NUMERIC,
-    Cl NUMERIC, "Cl_err" NUMERIC,
-    Ar NUMERIC, "Ar_err" NUMERIC,
-    K NUMERIC, "K_err" NUMERIC,
-    Ca NUMERIC, "Ca_err" NUMERIC,
-    Sc NUMERIC, "Sc_err" NUMERIC,
-    Ti NUMERIC, "Ti_err" NUMERIC,
-    V NUMERIC, "V_err" NUMERIC,
-    Cr NUMERIC, "Cr_err" NUMERIC,
-    Mn NUMERIC, "Mn_err" NUMERIC,
-    Fe NUMERIC, "Fe_err" NUMERIC,
-    Co NUMERIC, "Co_err" NUMERIC,
-    Ni NUMERIC, "Ni_err" NUMERIC,
-    Cu NUMERIC, "Cu_err" NUMERIC,
-    Zn NUMERIC, "Zn_err" NUMERIC,
-    Ga NUMERIC, "Ga_err" NUMERIC,
-    Ge NUMERIC, "Ge_err" NUMERIC,
-    "As" NUMERIC, "As_err" NUMERIC,
-    Se NUMERIC, "Se_err" NUMERIC,
-    Br NUMERIC, "Br_err" NUMERIC,
-    Kr NUMERIC, "Kr_err" NUMERIC,
-    Rb NUMERIC, "Rb_err" NUMERIC,
-    Sr NUMERIC, "Sr_err" NUMERIC,
-    Y NUMERIC, "Y_err" NUMERIC,
-    Zr NUMERIC, "Zr_err" NUMERIC,
-    Nb NUMERIC, "Nb_err" NUMERIC,
-    Mo NUMERIC, "Mo_err" NUMERIC,
-    Tc NUMERIC, "Tc_err" NUMERIC,
-    Ru NUMERIC, "Ru_err" NUMERIC,
-    Rh NUMERIC, "Rh_err" NUMERIC,
-    Pd NUMERIC, "Pd_err" NUMERIC,
-    Ag NUMERIC, "Ag_err" NUMERIC,
-    Cd NUMERIC, "Cd_err" NUMERIC,
-    "In" NUMERIC, "In_err" NUMERIC,
-    Sn NUMERIC, "Sn_err" NUMERIC,
-    Sb NUMERIC, "Sb_err" NUMERIC,
-    Te NUMERIC, "Te_err" NUMERIC,
-    I NUMERIC, "I_err" NUMERIC,
-    Xe NUMERIC, "Xe_err" NUMERIC,
-    Cs NUMERIC, "Cs_err" NUMERIC,
-    Ba NUMERIC, "Ba_err" NUMERIC,
-    La NUMERIC, "La_err" NUMERIC,
-    Ce NUMERIC, "Ce_err" NUMERIC,
-    Pr NUMERIC, "Pr_err" NUMERIC,
-    Nd NUMERIC, "Nd_err" NUMERIC,
-    Pm NUMERIC, "Pm_err" NUMERIC,
-    Sm NUMERIC, "Sm_err" NUMERIC,
-    Eu NUMERIC, "Eu_err" NUMERIC,
-    Gd NUMERIC, "Gd_err" NUMERIC,
-    Tb NUMERIC, "Tb_err" NUMERIC,
-    Dy NUMERIC, "Dy_err" NUMERIC,
-    Ho NUMERIC, "Ho_err" NUMERIC,
-    Er NUMERIC, "Er_err" NUMERIC,
-    Tm NUMERIC, "Tm_err" NUMERIC,
-    Yb NUMERIC, "Yb_err" NUMERIC,
-    Lu NUMERIC, "Lu_err" NUMERIC,
-    Hf NUMERIC, "Hf_err" NUMERIC,
-    Ta NUMERIC, "Ta_err" NUMERIC,
-    W NUMERIC, "W_err" NUMERIC,
-    Re NUMERIC, "Re_err" NUMERIC,
-    Os NUMERIC, "Os_err" NUMERIC,
-    Ir NUMERIC, "Ir_err" NUMERIC,
-    Pt NUMERIC, "Pt_err" NUMERIC,
-    Au NUMERIC, "Au_err" NUMERIC,
-    Hg NUMERIC, "Hg_err" NUMERIC,
-    Tl NUMERIC, "Tl_err" NUMERIC,
-    Pb NUMERIC, "Pb_err" NUMERIC,
-    Bi NUMERIC, "Bi_err" NUMERIC,
-    Po NUMERIC, "Po_err" NUMERIC,
-    At NUMERIC, "At_err" NUMERIC,
-    Rn NUMERIC, "Rn_err" NUMERIC,
-    Fr NUMERIC, "Fr_err" NUMERIC,
-    Ra NUMERIC, "Ra_err" NUMERIC,
-    Ac NUMERIC, "Ac_err" NUMERIC,
-    Th NUMERIC, "Th_err" NUMERIC,
-    Pa NUMERIC, "Pa_err" NUMERIC,
-    U NUMERIC, "U_err" NUMERIC,
+    "Date XRF" VARCHAR,
+    "Time" VARCHAR,
+    Duration VARCHAR,
+    -- Elements with error margins (using original CSV column pattern)
+    Mg VARCHAR, "Mg_err" VARCHAR,
+    Al VARCHAR, "Al_err" VARCHAR,
+    Si VARCHAR, "Si_err" VARCHAR,
+    P VARCHAR, "P_err" VARCHAR,
+    S VARCHAR, "S_err" VARCHAR,
+    Cl VARCHAR, "Cl_err" VARCHAR,
+    Ar VARCHAR, "Ar_err" VARCHAR,
+    K VARCHAR, "K_err" VARCHAR,
+    Ca VARCHAR, "Ca_err" VARCHAR,
+    Sc VARCHAR, "Sc_err" VARCHAR,
+    Ti VARCHAR, "Ti_err" VARCHAR,
+    V VARCHAR, "V_err" VARCHAR,
+    Cr VARCHAR, "Cr_err" VARCHAR,
+    Mn VARCHAR, "Mn_err" VARCHAR,
+    Fe VARCHAR, "Fe_err" VARCHAR,
+    Co VARCHAR, "Co_err" VARCHAR,
+    Ni VARCHAR, "Ni_err" VARCHAR,
+    Cu VARCHAR, "Cu_err" VARCHAR,
+    Zn VARCHAR, "Zn_err" VARCHAR,
+    Ga VARCHAR, "Ga_err" VARCHAR,
+    Ge VARCHAR, "Ge_err" VARCHAR,
+    "As" VARCHAR, "As_err" VARCHAR,
+    Se VARCHAR, "Se_err" VARCHAR,
+    Br VARCHAR, "Br_err" VARCHAR,
+    Kr VARCHAR, "Kr_err" VARCHAR,
+    Rb VARCHAR, "Rb_err" VARCHAR,
+    Sr VARCHAR, "Sr_err" VARCHAR,
+    Y VARCHAR, "Y_err" VARCHAR,
+    Zr VARCHAR, "Zr_err" VARCHAR,
+    Nb VARCHAR, "Nb_err" VARCHAR,
+    Mo VARCHAR, "Mo_err" VARCHAR,
+    Tc VARCHAR, "Tc_err" VARCHAR,
+    Ru VARCHAR, "Ru_err" VARCHAR,
+    Rh VARCHAR, "Rh_err" VARCHAR,
+    Pd VARCHAR, "Pd_err" VARCHAR,
+    Ag VARCHAR, "Ag_err" VARCHAR,
+    Cd VARCHAR, "Cd_err" VARCHAR,
+    "In" VARCHAR, "In_err" VARCHAR,
+    Sn VARCHAR, "Sn_err" VARCHAR,
+    Sb VARCHAR, "Sb_err" VARCHAR,
+    Te VARCHAR, "Te_err" VARCHAR,
+    I VARCHAR, "I_err" VARCHAR,
+    Xe VARCHAR, "Xe_err" VARCHAR,
+    Cs VARCHAR, "Cs_err" VARCHAR,
+    Ba VARCHAR, "Ba_err" VARCHAR,
+    La VARCHAR, "La_err" VARCHAR,
+    Ce VARCHAR, "Ce_err" VARCHAR,
+    Pr VARCHAR, "Pr_err" VARCHAR,
+    Nd VARCHAR, "Nd_err" VARCHAR,
+    Pm VARCHAR, "Pm_err" VARCHAR,
+    Sm VARCHAR, "Sm_err" VARCHAR,
+    Eu VARCHAR, "Eu_err" VARCHAR,
+    Gd VARCHAR, "Gd_err" VARCHAR,
+    Tb VARCHAR, "Tb_err" VARCHAR,
+    Dy VARCHAR, "Dy_err" VARCHAR,
+    Ho VARCHAR, "Ho_err" VARCHAR,
+    Er VARCHAR, "Er_err" VARCHAR,
+    Tm VARCHAR, "Tm_err" VARCHAR,
+    Yb VARCHAR, "Yb_err" VARCHAR,
+    Lu VARCHAR, "Lu_err" VARCHAR,
+    Hf VARCHAR, "Hf_err" VARCHAR,
+    Ta VARCHAR, "Ta_err" VARCHAR,
+    W VARCHAR, "W_err" VARCHAR,
+    Re VARCHAR, "Re_err" VARCHAR,
+    Os VARCHAR, "Os_err" VARCHAR,
+    Ir VARCHAR, "Ir_err" VARCHAR,
+    Pt VARCHAR, "Pt_err" VARCHAR,
+    Au VARCHAR, "Au_err" VARCHAR,
+    Hg VARCHAR, "Hg_err" VARCHAR,
+    Tl VARCHAR, "Tl_err" VARCHAR,
+    Pb VARCHAR, "Pb_err" VARCHAR,
+    Bi VARCHAR, "Bi_err" VARCHAR,
+    Po VARCHAR, "Po_err" VARCHAR,
+    At VARCHAR, "At_err" VARCHAR,
+    Rn VARCHAR, "Rn_err" VARCHAR,
+    Fr VARCHAR, "Fr_err" VARCHAR,
+    Ra VARCHAR, "Ra_err" VARCHAR,
+    Ac VARCHAR, "Ac_err" VARCHAR,
+    Th VARCHAR, "Th_err" VARCHAR,
+    Pa VARCHAR, "Pa_err" VARCHAR,
+    U VARCHAR, "U_err" VARCHAR,
     "Materia Prima" VARCHAR,
     Museum VARCHAR,
-    Decorated BOOLEAN,
+    Decorated VARCHAR,
     Color VARCHAR,
     "Perforación tipo" VARCHAR,
-    Alto NUMERIC,
-    "Alto. Max" NUMERIC,
-    "Ancho / Diam" NUMERIC,
-    "Ancho min" NUMERIC,
-    "Largo / Grosor" NUMERIC,
-    "Diam. Perforación" NUMERIC,
-    Peso NUMERIC,
+    Alto VARCHAR,
+    "Alto. Max" VARCHAR,
+    "Ancho / Diam" VARCHAR,
+    "Ancho min" VARCHAR,
+    "Largo / Grosor" VARCHAR,
+    "Diam. Perforación" VARCHAR,
+    Peso VARCHAR,
     Type VARCHAR,
-    L NUMERIC,
-    A NUMERIC,
-    B NUMERIC,
-    "Fecha cuaderno" DATE
+    L VARCHAR,
+    A VARCHAR,
+    B VARCHAR,
+    "Fecha cuaderno" VARCHAR,
+    extra_column VARCHAR  -- For the trailing column shown as "...207"
 );
 
 -- IMPORT DATA FROM CSV FILES
@@ -238,31 +240,37 @@ WITH (
     DELIMITER E'\t',
     FORMAT csv,
     HEADER true,
+    NULL '',
+    ENCODING 'UTF8',
     ON_ERROR ignore,
     LOG_VERBOSITY verbose
 );
 
 -- Import context data
 COPY pepadb.context(id_context, id_site, id_structure, Nombre, Contexto, NMI_context, Sexo, Edad, Observaciones)
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_context.csv'
+FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_context_2.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
     HEADER true,
+    NULL '',
+    ENCODING 'UTF8',
     ON_ERROR ignore,
     LOG_VERBOSITY verbose
 );
 
 -- Import radiocarbon data (tab delimiter)
--- COPY pepadb.radiocarbon(id_radiocarbon, id_site, id_structure, id_context, "C14-BP", "C14-SD", "TL-BP", "TL-SD", "TL-PUB_YEAR", RANGE, mat, taxa, Context)
--- FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_radiocarbon.csv'
--- WITH (
---     DELIMITER E'\t',
---     FORMAT csv,
---     HEADER true,
---     ON_ERROR ignore,
---     LOG_VERBOSITY verbose
--- );
+COPY pepadb.radiocarbon(id_radiocarbon, id_site, id_structure, id_context, "C14-BP", "C14-SD", "TL-BP", "TL-SD", "TL-PUB_YEAR", RANGE, mat, taxa, Context)
+FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_radiocarbon_3.csv'
+WITH (
+    DELIMITER E'\t',
+    FORMAT csv,
+    HEADER true,
+    NULL '',
+    ENCODING 'UTF8',
+    ON_ERROR ignore,
+    LOG_VERBOSITY verbose
+);
 
 -- Import recsha data (tab delimiter)
 COPY pepadb.recsha(id_inv, "id_museum.x", "Structure.x", "id_structure.x", id_site, id_context, published, type, "raw.material", "raw.category", museum, Amber_provenance, "elephas.taxa", Shell_type, Shell_taxa, decorated, Coated, Thermoalteration, colour, "perf.type", "height.max", "height.min", "width.max", "width.min", "perf.diam.", weight, depth, shape, L, a, b)
@@ -272,15 +280,23 @@ WITH (
     FORMAT csv,
     HEADER true,
     NULL 'NA',
+    ENCODING 'UTF8',
     ON_ERROR ignore,
     LOG_VERBOSITY verbose
 );
 
--- Import XRF data (COMMENTED OUT - waiting for customer data)
--- COPY pepadb.xrf(Name, "Inv. Pieza", Site, PK_coord, Publicada, TIPO, Method, "Date XRF", Mg, Al, Si, P, S, Cl, K, Ca, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn, Sr, Ba, Pb, "Materia Prima", Museum, Decorated, Color, Type)
--- FROM '/docker-entrypoint-initdb.d/data/xrf.csv'
--- DELIMITER ';'
--- CSV HEADER;
+-- Import XRF data (tab delimiter)
+COPY pepadb.xrf(Name, "Inv. Pieza", Site, PK_coord, Publicada, TIPO, "Date HALO", "INV. HALO", "HALO 1", "HALO 2", "HALO 3", "HALO 4", XRD_code, XRD_path, XRD_MIN_, XRD_MIN_2, XRD_MIN_3, "Group", Subgroup, "Hey's CIM", Grupo_min, Raman, ID_XMET, Method, "Date XRF", "Time", Duration, Mg, "Mg_err", Al, "Al_err", Si, "Si_err", P, "P_err", S, "S_err", Cl, "Cl_err", Ar, "Ar_err", K, "K_err", Ca, "Ca_err", Sc, "Sc_err", Ti, "Ti_err", V, "V_err", Cr, "Cr_err", Mn, "Mn_err", Fe, "Fe_err", Co, "Co_err", Ni, "Ni_err", Cu, "Cu_err", Zn, "Zn_err", Ga, "Ga_err", Ge, "Ge_err", "As", "As_err", Se, "Se_err", Br, "Br_err", Kr, "Kr_err", Rb, "Rb_err", Sr, "Sr_err", Y, "Y_err", Zr, "Zr_err", Nb, "Nb_err", Mo, "Mo_err", Tc, "Tc_err", Ru, "Ru_err", Rh, "Rh_err", Pd, "Pd_err", Ag, "Ag_err", Cd, "Cd_err", "In", "In_err", Sn, "Sn_err", Sb, "Sb_err", Te, "Te_err", I, "I_err", Xe, "Xe_err", Cs, "Cs_err", Ba, "Ba_err", La, "La_err", Ce, "Ce_err", Pr, "Pr_err", Nd, "Nd_err", Pm, "Pm_err", Sm, "Sm_err", Eu, "Eu_err", Gd, "Gd_err", Tb, "Tb_err", Dy, "Dy_err", Ho, "Ho_err", Er, "Er_err", Tm, "Tm_err", Yb, "Yb_err", Lu, "Lu_err", Hf, "Hf_err", Ta, "Ta_err", W, "W_err", Re, "Re_err", Os, "Os_err", Ir, "Ir_err", Pt, "Pt_err", Au, "Au_err", Hg, "Hg_err", Tl, "Tl_err", Pb, "Pb_err", Bi, "Bi_err", Po, "Po_err", At, "At_err", Rn, "Rn_err", Fr, "Fr_err", Ra, "Ra_err", Ac, "Ac_err", Th, "Th_err", Pa, "Pa_err", U, "U_err", "Materia Prima", Museum, Decorated, Color, "Perforación tipo", Alto, "Alto. Max", "Ancho / Diam", "Ancho min", "Largo / Grosor", "Diam. Perforación", Peso, Type, L, A, B, "Fecha cuaderno", extra_column)
+FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_XRF.csv'
+WITH (
+    DELIMITER E'\t',
+    FORMAT csv,
+    HEADER true,
+    NULL 'NA',
+    ENCODING 'UTF8',
+    ON_ERROR ignore,
+    LOG_VERBOSITY verbose
+);
 
 -- POPULATE GEOMETRY COLUMN
 -- Create PostGIS points from coordinates in full_joint
@@ -290,35 +306,35 @@ WHERE x_coord IS NOT NULL AND y_coord IS NOT NULL;
 
 -- ADD FOREIGN KEY RELATIONSHIPS (Fixed for composite unique constraints)
 -- Context references full_joint using (id_site, id_structure)
-ALTER TABLE pepadb.context
-ADD CONSTRAINT fk_context_site_structure
-FOREIGN KEY (id_site, id_structure, id_context)
-REFERENCES pepadb.full_joint (id_site, id_structure, id_context);
+-- ALTER TABLE pepadb.context
+-- ADD CONSTRAINT fk_context_site_structure
+-- FOREIGN KEY (id_site, id_structure, id_context)
+-- REFERENCES pepadb.full_joint (id_site, id_structure, id_context);
 
--- Radiocarbon references full_joint using full composite key (id_site, id_structure, id_context)
-ALTER TABLE pepadb.radiocarbon
-ADD CONSTRAINT fk_radiocarbon_full_joint
-FOREIGN KEY (id_site, id_structure, id_context)
-REFERENCES pepadb.full_joint (id_site, id_structure, id_context);
+-- -- Radiocarbon references full_joint using full composite key (id_site, id_structure, id_context)
+-- ALTER TABLE pepadb.radiocarbon
+-- ADD CONSTRAINT fk_radiocarbon_full_joint
+-- FOREIGN KEY (id_site, id_structure, id_context)
+-- REFERENCES pepadb.full_joint (id_site, id_structure, id_context);
 
--- Radiocarbon also references context table
-ALTER TABLE pepadb.radiocarbon
-ADD CONSTRAINT fk_radiocarbon_context
-FOREIGN KEY (id_context)
-REFERENCES pepadb.context (id_context);
+-- -- Radiocarbon also references context table
+-- ALTER TABLE pepadb.radiocarbon
+-- ADD CONSTRAINT fk_radiocarbon_context
+-- FOREIGN KEY (id_context)
+-- REFERENCES pepadb.context (id_context);
 
--- Recsha references full_joint using (id_site, id_structure) - assuming id_structure.x maps to id_structure
--- Note: We'll use id_structure.x field since that's what recsha has
-ALTER TABLE pepadb.recsha
-ADD CONSTRAINT fk_recsha_site_structure
-FOREIGN KEY (id_site, "id_structure.x")
-REFERENCES pepadb.full_joint (id_site, id_structure);
+-- -- Recsha references full_joint using (id_site, id_structure) - assuming id_structure.x maps to id_structure
+-- -- Note: We'll use id_structure.x field since that's what recsha has
+-- ALTER TABLE pepadb.recsha
+-- ADD CONSTRAINT fk_recsha_site_structure
+-- FOREIGN KEY (id_site, "id_structure.x")
+-- REFERENCES pepadb.full_joint (id_site, id_structure);
 
--- Recsha references context using id_context
-ALTER TABLE pepadb.recsha
-ADD CONSTRAINT fk_recsha_context
-FOREIGN KEY (id_context)
-REFERENCES pepadb.context (id_context);
+-- -- Recsha references context using id_context
+-- ALTER TABLE pepadb.recsha
+-- ADD CONSTRAINT fk_recsha_context
+-- FOREIGN KEY (id_context)
+-- REFERENCES pepadb.context (id_context);
 
 -- XRF references recsha using unique id_inv (when XRF data available)
 -- ALTER TABLE pepadb.xrf
@@ -339,16 +355,17 @@ SELECT 'xrf' as table_name, COUNT(*) as record_count FROM pepadb.xrf;
 
 -- CREATE DERIVED TABLES FOR WEB APPLICATIONS
 -- 1. CONTINGENCY TABLE (for GeoViewer) - adapted to new structure
+DROP TABLE IF EXISTS pepadb.contingency_table;
+
 CREATE TABLE pepadb.contingency_table AS 
 SELECT
-    fj.id_site,
-    fj.Site,
-    fj.Structure,
-    fj.Admin0 as country,
-    fj.admin1,
-    fj.admin2,
-    fj.SPD as millennium,
-    fj.Type as struc_type,
+    fj.id_structure as id,                    -- OLD: id (structure ID)
+    fj.Structure as structure,                -- OLD: structure
+    fj.Admin0 as country,                     -- OLD: country  
+    fj.admin1,                                -- OLD: adm1
+    fj.admin2,                                -- OLD: adm2
+    fj.SPD as millennium,                     -- OLD: millennium
+    fj.Type as struc_type,                    -- OLD: struc_type
     COUNT(CASE WHEN r."raw.material" = 'Amber' THEN 1 END) AS Amber,
     COUNT(CASE WHEN r."raw.material" = 'Bone' THEN 1 END) AS Bone,
     COUNT(CASE WHEN r."raw.material" = 'Ceramic' THEN 1 END) AS Ceramic,
@@ -360,52 +377,51 @@ SELECT
     COUNT(CASE WHEN r."raw.material" = 'Seed' THEN 1 END) AS Seed,
     COUNT(CASE WHEN r."raw.material" = 'Shell' THEN 1 END) AS Shell,
     COUNT(CASE WHEN r."raw.material" = 'Wood' THEN 1 END) AS Wood,
-    COUNT(r.id_inv) AS n_items,
-    fj.geom_point as geom
+    COUNT(*) AS n_items,                      -- OLD: total count
+    fj.geom_point as geom                     -- OLD: geom
 FROM pepadb.full_joint fj
 LEFT JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r."id_structure.x"
-GROUP BY fj.id_site, fj.id_structure, fj.Site, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.SPD, fj.Type, fj.geom_point;
+GROUP BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.SPD, fj.Type, fj.geom_point;
 
--- 2. DATABASE TABLE (for Database interface) - adapted to new structure
-CREATE TABLE pepadb.database_table AS 
+-- Drop current database_table
+DROP TABLE IF EXISTS pepadb.database_table;
+
+-- Recreate with EXACT old structure and column order
+CREATE TABLE pepadb.database_table AS (
 SELECT 
-    fj.id_site,
-    fj.Site,
-    fj.Structure,
-    fj.Admin0 as country,
-    fj.admin1,
-    fj.admin2,
-    fj.Type as struc_type,
-    fj.SPD as millennium,
-    r.type,
-    r."raw.material" as raw_material,
-    COUNT(r.id_inv) as n_items
+    fj.id_structure as id,                    -- 1. OLD: id (structure ID)
+    fj.Structure as structure,                -- 2. OLD: structure  
+    fj.Admin0 as country,                     -- 3. OLD: country
+    fj.admin1,                                -- 4. OLD: adm1
+    fj.admin2,                                -- 5. OLD: adm2  
+    fj.Type as struc_type,                    -- 6. OLD: struc_type
+    fj.SPD as millennium,                     -- 7. OLD: millennium
+    r.type,                                   -- 8. OLD: type
+    r."raw.material" as raw_material,         -- 9. OLD: raw_material
+    COUNT(r."raw.material") as n_items        -- 10. OLD: n_items (same count method)
 FROM pepadb.full_joint fj
 LEFT JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r."id_structure.x"
 WHERE r.id_inv IS NOT NULL
-GROUP BY fj.id_site, fj.id_structure, fj.Site, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r."raw.material"
-ORDER BY fj.id_site, fj.Site, fj.Structure, r.type, r."raw.material";
+GROUP BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r."raw.material"
+ORDER BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r."raw.material"
+);
 
--- ADD PRIMARY KEYS TO DERIVED TABLES
--- Use ROW_NUMBER to create unique identifiers since id_site is not unique in full_joint
-ALTER TABLE pepadb.contingency_table 
-ADD COLUMN id SERIAL PRIMARY KEY;
-
--- Grant necessary permissions to pepadb user
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA pepadb TO pepadb; 
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA pepadb TO pepadb;
-
--- UPDATE THE FUNCTION FOR WEB INTERFACE
 CREATE OR REPLACE FUNCTION pepadb.get_frequency_table() 
 RETURNS text AS $$
+DECLARE
+    result text;
 BEGIN
-    RETURN (
-        SELECT json_agg(row_to_json(database_table))::text
+    -- Set client encoding to UTF8 to ensure proper character handling
+    PERFORM set_config('client_encoding', 'UTF8', false);
+    
+    SELECT json_agg(row_to_json(database_table))::text INTO result
         FROM pepadb.database_table
-        WHERE database_table.id_site IS NOT NULL
-    );
+    WHERE database_table.id IS NOT NULL;
+    
+    RETURN result;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql 
+SET client_encoding = 'UTF8';
 
 -- VERIFICATION QUERIES
 -- Check relationships work with composite keys
