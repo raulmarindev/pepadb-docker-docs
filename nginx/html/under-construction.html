@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PEPAdb - Under Maintenance</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="/imagenes_app/favicons/pepadb-home.x-icon"
+      type="image/x-icon"
+    />
+
+    <!-- Fonts - matching the main site -->
+    <link
+      href="https://fonts.cdnfonts.com/css/varela-round-3"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/nasalization-2"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@100;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Barlow', sans-serif;
+      }
+
+      body {
+        background-color: #ffffff;
+        color: #3c3c3b;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Header matching main site */
+      .header {
+        background-color: #3c3c3b;
+        padding: 15px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .social-links a {
+        color: #fff;
+        margin-right: 15px;
+        font-size: 1.2rem;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #c5c5c5;
+        text-decoration: none;
+      }
+
+      .logo-text {
+        color: #ffffff;
+        font-size: 1.5rem;
+        font-weight: lighter;
+      }
+
+      .logo-text b {
+        font-weight: bold;
+      }
+
+      /* Main content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 100px 20px 50px;
+        background-color: #ffffff;
+      }
+
+      .container {
+        max-width: 800px;
+        text-align: center;
+        background: #ffffff;
+        padding: 60px 40px;
+        border-radius: 20px;
+        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.08), 0 0 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .logo {
+        font-size: 4rem;
+        font-weight: lighter;
+        margin-bottom: 1rem;
+        color: #3c3c3b;
+      }
+
+      .logo b {
+        font-weight: bold;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        color: #3c3c3b;
+        font-family: 'Nasalization', sans-serif;
+      }
+
+      .subtitle sup {
+        color: #be0f2e;
+        font-family: 'Nasalization', sans-serif;
+      }
+
+      .maintenance-icon {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+        color: #be0f2e;
+        animation: pulse 2s infinite;
+      }
+
+      .message {
+        margin-bottom: 3rem;
+      }
+
+      .message h2 {
+        font-size: 2rem;
+        font-weight: 500;
+        color: #3c3c3b;
+        margin-bottom: 1.5rem;
+      }
+
+      .message p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #3c3c3b;
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .admin-link {
+        display: inline-block;
+        padding: 15px 30px;
+        background-color: #3c3c3b;
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        margin-top: 1rem;
+      }
+
+      .admin-link:hover {
+        background-color: #be0f2e;
+        color: white;
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(190, 15, 46, 0.3);
+      }
+
+      .admin-link i {
+        margin-right: 0.5rem;
+      }
+
+      .footer-info {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e0e0e0;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .status-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+      }
+
+      .status-item {
+        display: flex;
+        align-items: center;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .status-icon {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+      }
+
+      .status-down {
+        background-color: #be0f2e;
+      }
+
+      .status-up {
+        background-color: #28a745;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Responsive design */
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 3rem;
+        }
+
+        .container {
+          padding: 40px 20px;
+          margin: 0 15px;
+        }
+
+        .message h2 {
+          font-size: 1.5rem;
+        }
+
+        .message p {
+          font-size: 1rem;
+        }
+
+        .status-indicators {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .maintenance-icon {
+          font-size: 3rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+
+        .header-content {
+          padding: 0 15px;
+        }
+
+        .social-links a {
+          margin-right: 10px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Main content -->
+    <div class="main-content">
+      <div class="container">
+        <div class="logo">PEPA<b>db</b></div>
+        <div class="subtitle">
+          a
+          <span style="font-family: 'Nasalization', sans-serif; color: #3c3c3b"
+            >QUANTA<sup style="color: #be0f2e">2</sup>S</span
+          >
+          project
+        </div>
+
+        <div class="maintenance-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+
+        <div class="message">
+          <h2>System Under Maintenance</h2>
+          <p>
+            We're performing scheduled maintenance to improve your experience
+            with the Prehistoric Europe's Personal Adornment database.
+          </p>
+          <p>
+            The main applications are temporarily unavailable while we make
+            system improvements. Database administration remains accessible for
+            authorized personnel.
+          </p>
+        </div>
+
+        <div class="status-indicators">
+          <div class="status-item">
+            <div class="status-icon status-down"></div>
+            Geoviewer: Maintenance
+          </div>
+          <div class="status-item">
+            <div class="status-icon status-down"></div>
+            Database App: Maintenance
+          </div>
+          <div class="status-item">
+            <div class="status-icon status-down"></div>
+            GeoServer: Maintenance
+          </div>
+          <div class="status-item">
+            <div class="status-icon status-up"></div>
+            Database Admin: Available
+          </div>
+        </div>
+
+        <a href="/adminer" class="admin-link">
+          <i class="fas fa-database"></i>
+          Database Administration
+        </a>
+
+        <div class="footer-info">
+          <p><strong>Expected completion:</strong> Soon</p>
+          <p>
+            For urgent access or questions, please contact the QUANTA²S team.
+          </p>
+          <p style="margin-top: 1rem; font-size: 0.8rem">
+            quantasunisevilla@gmail.com | +34 954 55 14 11
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

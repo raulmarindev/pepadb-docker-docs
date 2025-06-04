@@ -1,0 +1,95 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;  # Accept any hostname
+    
+    # Redirect all HTTP traffic to HTTPS
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl http2 default_server;
+    listen [::]:443 ssl http2 default_server;
+    server_name _;  # Accept any hostname
+
+    # SSL configuration
+    ssl_certificate /etc/nginx/certs/nginx-selfsigned.crt;
+    ssl_certificate_key /etc/nginx/certs/nginx-selfsigned.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+    ssl_prefer_server_ciphers off;
+
+    # Security headers
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-XSS-Protection "1; mode=block" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # Home application (root)
+    location / {
+        root /usr/share/nginx/html/home;
+        try_files $uri $uri/ /index.html;
+        index index.html;
+    }
+
+    # Geoviewer application
+    location /geoviewer {
+        root /usr/share/nginx/html;
+        try_files $uri $uri/ /geoviewer/map.html;
+        index map.html;
+    }
+
+    # Database application
+    location /database {
+        limit_req zone=api_limit burst=10 nodelay;
+        root /usr/share/nginx/html;
+        try_files $uri $uri/ /database/database.html;
+        index database.html;
+    }
+
+    # GeoServer proxy
+    location /geoserver {
+        limit_req zone=api_limit burst=20 nodelay;
+        proxy_pass http://geoserver:8080/geoserver;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # Adminer database administration
+    location /adminer {
+        # Rate limiting for admin interface
+        limit_req zone=api_limit burst=5 nodelay;
+        
+        # Proxy to Adminer container via Docker network
+        proxy_pass http://pepadb_adminer:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        
+        # Additional security headers for admin interface
+        add_header X-Frame-Options "DENY" always;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+        
+        # Increase timeouts for database operations
+        proxy_connect_timeout 60s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+    }
+
+    # Health check
+    location /health {
+        return 200 'healthy\n';
+    }
+
+    # Add assets location
+    location /assets {
+        root /usr/share/nginx/html;
+        access_log off;
+        expires max;
+        add_header Cache-Control "public, no-transform";
+    }
+} 

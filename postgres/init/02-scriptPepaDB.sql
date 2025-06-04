@@ -235,7 +235,7 @@ CREATE TABLE pepadb.xrf (
 -- IMPORT DATA FROM CSV FILES
 -- Import full_joint data
 COPY pepadb.full_joint(id_site, id_structure, id_context, id_oficial, Site, Structure, Context, Admin0, admin1, admin2, admin3, x_coord, y_coord, SPD, Type, Subtype, Colective, MNI, C14, Geom, URL, Informes, "Observaciones.al.contexto.de.los.materiales", "Observaciones.adorno.personal")
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_fulljoint.csv'
+FROM '/docker-entrypoint-initdb.d/data/quoted_fulljoint.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
@@ -248,7 +248,7 @@ WITH (
 
 -- Import context data
 COPY pepadb.context(id_context, id_site, id_structure, Nombre, Contexto, NMI_context, Sexo, Edad, Observaciones)
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_context_2.csv'
+FROM '/docker-entrypoint-initdb.d/data/quoted_context.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
@@ -261,7 +261,7 @@ WITH (
 
 -- Import radiocarbon data (tab delimiter)
 COPY pepadb.radiocarbon(id_radiocarbon, id_site, id_structure, id_context, "C14-BP", "C14-SD", "TL-BP", "TL-SD", "TL-PUB_YEAR", RANGE, mat, taxa, Context)
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_radiocarbon_3.csv'
+FROM '/docker-entrypoint-initdb.d/data/quoted_radiocarbon.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
@@ -274,7 +274,7 @@ WITH (
 
 -- Import recsha data (tab delimiter)
 COPY pepadb.recsha(id_inv, "id_museum.x", "Structure.x", "id_structure.x", id_site, id_context, published, type, "raw.material", "raw.category", museum, Amber_provenance, "elephas.taxa", Shell_type, Shell_taxa, decorated, Coated, Thermoalteration, colour, "perf.type", "height.max", "height.min", "width.max", "width.min", "perf.diam.", weight, depth, shape, L, a, b)
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_recsha.csv'
+FROM '/docker-entrypoint-initdb.d/data/quoted_recsha.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
@@ -287,7 +287,7 @@ WITH (
 
 -- Import XRF data (tab delimiter)
 COPY pepadb.xrf(Name, "Inv. Pieza", Site, PK_coord, Publicada, TIPO, "Date HALO", "INV. HALO", "HALO 1", "HALO 2", "HALO 3", "HALO 4", XRD_code, XRD_path, XRD_MIN_, XRD_MIN_2, XRD_MIN_3, "Group", Subgroup, "Hey's CIM", Grupo_min, Raman, ID_XMET, Method, "Date XRF", "Time", Duration, Mg, "Mg_err", Al, "Al_err", Si, "Si_err", P, "P_err", S, "S_err", Cl, "Cl_err", Ar, "Ar_err", K, "K_err", Ca, "Ca_err", Sc, "Sc_err", Ti, "Ti_err", V, "V_err", Cr, "Cr_err", Mn, "Mn_err", Fe, "Fe_err", Co, "Co_err", Ni, "Ni_err", Cu, "Cu_err", Zn, "Zn_err", Ga, "Ga_err", Ge, "Ge_err", "As", "As_err", Se, "Se_err", Br, "Br_err", Kr, "Kr_err", Rb, "Rb_err", Sr, "Sr_err", Y, "Y_err", Zr, "Zr_err", Nb, "Nb_err", Mo, "Mo_err", Tc, "Tc_err", Ru, "Ru_err", Rh, "Rh_err", Pd, "Pd_err", Ag, "Ag_err", Cd, "Cd_err", "In", "In_err", Sn, "Sn_err", Sb, "Sb_err", Te, "Te_err", I, "I_err", Xe, "Xe_err", Cs, "Cs_err", Ba, "Ba_err", La, "La_err", Ce, "Ce_err", Pr, "Pr_err", Nd, "Nd_err", Pm, "Pm_err", Sm, "Sm_err", Eu, "Eu_err", Gd, "Gd_err", Tb, "Tb_err", Dy, "Dy_err", Ho, "Ho_err", Er, "Er_err", Tm, "Tm_err", Yb, "Yb_err", Lu, "Lu_err", Hf, "Hf_err", Ta, "Ta_err", W, "W_err", Re, "Re_err", Os, "Os_err", Ir, "Ir_err", Pt, "Pt_err", Au, "Au_err", Hg, "Hg_err", Tl, "Tl_err", Pb, "Pb_err", Bi, "Bi_err", Po, "Po_err", At, "At_err", Rn, "Rn_err", Fr, "Fr_err", Ra, "Ra_err", Ac, "Ac_err", Th, "Th_err", Pa, "Pa_err", U, "U_err", "Materia Prima", Museum, Decorated, Color, "Perforación tipo", Alto, "Alto. Max", "Ancho / Diam", "Ancho min", "Largo / Grosor", "Diam. Perforación", Peso, Type, L, A, B, "Fecha cuaderno", extra_column)
-FROM '/docker-entrypoint-initdb.d/data/new/examples/cleaned/quoted_XRF.csv'
+FROM '/docker-entrypoint-initdb.d/data/quoted_XRF.csv'
 WITH (
     DELIMITER E'\t',
     FORMAT csv,
