@@ -74,10 +74,11 @@ try {
     // Log error and return error response
     error_log("Database error in frequency-table.php: " . $e->getMessage());
     
-    http_response_code(500);
+    http_response_code(503);
     echo json_encode([
-        'error' => 'Database connection failed',
-        'message' => 'Unable to fetch frequency table data. Please try again later.'
+        'error' => 'Database temporarily unavailable',
+        'message' => 'We\'re having trouble accessing the database right now. Please try again in a few moments.',
+        'action' => 'Please refresh the page or try again later.'
     ]);
     
 } catch (Exception $e) {
@@ -86,8 +87,9 @@ try {
     
     http_response_code(500);
     echo json_encode([
-        'error' => 'Internal server error',
-        'message' => 'An unexpected error occurred. Please try again later.'
+        'error' => 'Something went wrong',
+        'message' => 'We encountered an unexpected problem. Our team has been notified.',
+        'action' => 'Please refresh the page or try again later.'
     ]);
 }
 ?> 

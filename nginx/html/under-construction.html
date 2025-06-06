@@ -33,6 +33,47 @@
     />
 
     <style>
+      :root {
+        /* Brand Colors */
+        --color-primary: #3c3c3b;
+        --color-primary-light: #4a4a49;
+        --color-primary-dark: #2c2c2b;
+        --color-accent: #be0f2e;
+        --color-accent-light: #d31843;
+        --color-accent-dark: #a00d26;
+
+        /* Neutral Colors */
+        --color-white: #ffffff;
+        --color-gray-50: #f9fafb;
+        --color-gray-100: #f3f4f6;
+        --color-gray-200: #e5e7eb;
+        --color-gray-300: #d1d5db;
+        --color-gray-400: #9ca3af;
+        --color-gray-500: #6b7280;
+        --color-gray-600: #4b5563;
+        --color-gray-700: #374151;
+        --color-gray-800: #1f2937;
+        --color-gray-900: #111827;
+
+        /* Semantic Colors */
+        --color-success: #10b981;
+        --color-error: #ef4444;
+
+        /* Background Colors */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f9fafb;
+
+        /* Text Colors */
+        --text-primary: #1f2937;
+        --text-secondary: #374151;
+        --text-tertiary: #6b7280;
+
+        /* Shadow Colors */
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-base: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+
       * {
         margin: 0;
         padding: 0;
@@ -41,8 +82,8 @@
       }
 
       body {
-        background-color: #ffffff;
-        color: #3c3c3b;
+        background-color: var(--color-white);
+        color: var(--color-primary);
         min-height: 100vh;
         display: flex;
         flex-direction: column;
@@ -50,13 +91,13 @@
 
       /* Header matching main site */
       .header {
-        background-color: #3c3c3b;
+        background-color: var(--color-primary);
         padding: 15px 0;
         position: fixed;
         top: 0;
         width: 100%;
         z-index: 1000;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--shadow-base);
       }
 
       .header-content {
@@ -69,19 +110,19 @@
       }
 
       .social-links a {
-        color: #fff;
+        color: var(--color-white);
         margin-right: 15px;
         font-size: 1.2rem;
         transition: color 0.3s;
       }
 
       .social-links a:hover {
-        color: #c5c5c5;
+        color: var(--color-gray-300);
         text-decoration: none;
       }
 
       .logo-text {
-        color: #ffffff;
+        color: var(--color-white);
         font-size: 1.5rem;
         font-weight: lighter;
       }
@@ -97,23 +138,24 @@
         align-items: center;
         justify-content: center;
         padding: 100px 20px 50px;
-        background-color: #ffffff;
+        background-color: var(--color-white);
       }
 
       .container {
         max-width: 800px;
         text-align: center;
-        background: #ffffff;
+        background: var(--color-white);
         padding: 60px 40px;
-        border-radius: 20px;
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.08), 0 0 6px rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(60, 60, 59, 0.15),
+          0 20px 40px -10px rgba(60, 60, 59, 0.1);
       }
 
       .logo {
         font-size: 4rem;
         font-weight: lighter;
         margin-bottom: 1rem;
-        color: #3c3c3b;
+        color: var(--color-primary);
       }
 
       .logo b {
@@ -123,19 +165,19 @@
       .subtitle {
         font-size: 1.2rem;
         margin-bottom: 2rem;
-        color: #3c3c3b;
+        color: var(--color-primary);
         font-family: 'Nasalization', sans-serif;
       }
 
       .subtitle sup {
-        color: #be0f2e;
+        color: var(--color-accent);
         font-family: 'Nasalization', sans-serif;
       }
 
       .maintenance-icon {
         font-size: 4rem;
         margin-bottom: 2rem;
-        color: #be0f2e;
+        color: var(--color-accent);
         animation: pulse 2s infinite;
       }
 
@@ -146,14 +188,14 @@
       .message h2 {
         font-size: 2rem;
         font-weight: 500;
-        color: #3c3c3b;
+        color: var(--color-primary);
         margin-bottom: 1.5rem;
       }
 
       .message p {
         font-size: 1.1rem;
         line-height: 1.6;
-        color: #3c3c3b;
+        color: var(--color-primary);
         margin-bottom: 1rem;
         font-weight: 400;
       }
@@ -161,22 +203,25 @@
       .admin-link {
         display: inline-block;
         padding: 15px 30px;
-        background-color: #3c3c3b;
-        color: white;
+        background-color: var(--color-primary);
+        color: var(--color-white);
         text-decoration: none;
         font-weight: 500;
-        border-radius: 5px;
-        transition: all 0.3s ease;
+        border-radius: 8px;
+        transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
         font-size: 1rem;
         margin-top: 1rem;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
       }
 
       .admin-link:hover {
-        background-color: #be0f2e;
-        color: white;
+        background-color: var(--color-accent);
+        color: var(--color-white);
         text-decoration: none;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(190, 15, 46, 0.3);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 25px -5px rgba(60, 60, 59, 0.15),
+          0 20px 40px -10px rgba(60, 60, 59, 0.1);
       }
 
       .admin-link i {
@@ -186,9 +231,9 @@
       .footer-info {
         margin-top: 3rem;
         padding-top: 2rem;
-        border-top: 1px solid #e0e0e0;
+        border-top: 1px solid var(--color-gray-200);
         font-size: 0.9rem;
-        color: #666;
+        color: var(--text-tertiary);
       }
 
       .status-indicators {
@@ -203,7 +248,7 @@
         display: flex;
         align-items: center;
         font-size: 0.9rem;
-        color: #666;
+        color: var(--text-tertiary);
       }
 
       .status-icon {
@@ -214,11 +259,11 @@
       }
 
       .status-down {
-        background-color: #be0f2e;
+        background-color: var(--color-error);
       }
 
       .status-up {
-        background-color: #28a745;
+        background-color: var(--color-success);
       }
 
       @keyframes pulse {
@@ -231,6 +276,47 @@
         100% {
           transform: scale(1);
         }
+      }
+
+      /* Accessibility Enhancements */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 6px;
+        background: var(--color-primary);
+        color: var(--color-white);
+        padding: 8px 16px;
+        text-decoration: none;
+        border-radius: 0 0 8px 8px;
+        font-weight: 500;
+        z-index: 1100;
+        transition: top 0.3s ease;
+      }
+
+      .skip-link:focus {
+        top: 0;
+        color: var(--color-white);
+        text-decoration: none;
+      }
+
+      /* Enhanced Focus Indicators */
+      .admin-link:focus {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 6px rgba(190, 15, 46, 0.1);
+      }
+
+      /* Screen Reader Support */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       /* Responsive design */
@@ -283,8 +369,11 @@
     </style>
   </head>
   <body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Main content -->
-    <div class="main-content">
+    <main id="main-content" class="main-content">
       <div class="container">
         <div class="logo">PEPA<b>db</b></div>
         <div class="subtitle">
@@ -295,12 +384,16 @@
           project
         </div>
 
-        <div class="maintenance-icon">
-          <i class="fas fa-tools"></i>
+        <div
+          class="maintenance-icon"
+          role="img"
+          aria-label="Maintenance in progress"
+        >
+          <i class="fas fa-tools" aria-hidden="true"></i>
         </div>
 
         <div class="message">
-          <h2>System Under Maintenance</h2>
+          <h1>System Under Maintenance</h1>
           <p>
             We're performing scheduled maintenance to improve your experience
             with the Prehistoric Europe's Personal Adornment database.
@@ -312,27 +405,47 @@
           </p>
         </div>
 
-        <div class="status-indicators">
-          <div class="status-item">
-            <div class="status-icon status-down"></div>
+        <div class="status-indicators" role="list" aria-label="Service status">
+          <div class="status-item" role="listitem">
+            <div
+              class="status-icon status-down"
+              role="img"
+              aria-label="Service down"
+            ></div>
             Geoviewer: Maintenance
           </div>
-          <div class="status-item">
-            <div class="status-icon status-down"></div>
+          <div class="status-item" role="listitem">
+            <div
+              class="status-icon status-down"
+              role="img"
+              aria-label="Service down"
+            ></div>
             Database App: Maintenance
           </div>
-          <div class="status-item">
-            <div class="status-icon status-down"></div>
+          <div class="status-item" role="listitem">
+            <div
+              class="status-icon status-down"
+              role="img"
+              aria-label="Service down"
+            ></div>
             GeoServer: Maintenance
           </div>
-          <div class="status-item">
-            <div class="status-icon status-up"></div>
+          <div class="status-item" role="listitem">
+            <div
+              class="status-icon status-up"
+              role="img"
+              aria-label="Service available"
+            ></div>
             Database Admin: Available
           </div>
         </div>
 
-        <a href="/adminer" class="admin-link">
-          <i class="fas fa-database"></i>
+        <a
+          href="/adminer"
+          class="admin-link"
+          aria-label="Access database administration panel"
+        >
+          <i class="fas fa-database" aria-hidden="true"></i>
           Database Administration
         </a>
 
@@ -346,6 +459,6 @@
           </p>
         </div>
       </div>
-    </div>
+    </main>
   </body>
 </html>

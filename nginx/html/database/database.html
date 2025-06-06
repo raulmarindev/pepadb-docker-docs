@@ -26,16 +26,57 @@
     
     <link rel="stylesheet" href="css/styles.css" type="text/css">
 
+    <!-- Add loading spinner styles and container -->
+    <style>
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3c3c3b;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      margin-left: 15px;
+      font-size: 16px;
+      color: #3c3c3b;
+    }
+    </style>
+
 </head>
 <body>
+  <!-- Skip Navigation Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to database table</a>
 
-  <ul class="nav justify-content-end" style="background-color: #3c3c3b;">
+  <ul class="nav justify-content-end" style="background-color: #3c3c3b;" role="navigation" aria-label="Database navigation">
     
+    <li class="nav-item">
+      <a class="nav-link" href="/" style="color:#fff; font-weight: bold; font-size: 1.1rem;">PEPA<strong>db</strong></a>
+    </li>
     <li class="nav-item">
       <a class="nav-link active" aria-current="page" target=_blank href="/" style="color:#fff">Home</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link" target=_blank href="#" style="color:#fff">Documentation</a>
+      <a class="nav-link" target=_blank href="/database/README.md" style="color:#fff">Documentation</a>
     </li>
    
    
@@ -43,12 +84,16 @@
 
   
 
+<main id="main-content">
 <div class="container-fluid mt-1 ">
 
 <div class="table-responsive">
+<h1 class="sr-only">PEPAdb Archaeological Database</h1>
 
 <table class="table table-striped table-bordered border-secondary" 
   id="table"
+  role="table"
+  aria-label="Archaeological database containing personal adornment records"
   data-toggle="table"
   data-show-toggle="false"
   data-show-refresh="true"
@@ -88,15 +133,15 @@
   <thead class="table #e0e0e0 grey lighten-2">
     <tr>
       <th data-field="state" data-checkbox="true"></th>
-      <th data-field="structure" data-sortable="true" data-align="center" >Archaeological structures</th>
-      <th data-field="country" data-sortable="true" data-align="center">Country</th>
-      <th data-field="adm1" data-sortable="true" data-align="center">Administration (1st level)</th>
-      <th data-field="adm2" data-sortable="true" data-align="center" >Administration (2nd level)</th>
-      <th data-field="struc_type" data-sortable="true" data-align="center">Structure type</th>
-      <th data-field="millennium" data-sortable="true" data-align="center">Millennium BCE</th>
-      <th data-field="type" data-sortable="true" data-align="center">Item type</th>
-      <th data-field="raw_material" data-sortable="true" data-align="center">Raw material</th>
-      <th data-field="n_items" data-sortable="true"data-align="center">Total items</th>
+      <th data-field="structure" data-sortable="true" data-align="center" title="Name of the archaeological site or structure where items were found">Archaeological structures</th>
+      <th data-field="country" data-sortable="true" data-align="center" title="Country where the archaeological site is located">Country</th>
+      <th data-field="adm1" data-sortable="true" data-align="center" title="State, region, or province within the country">Administration (1st level)</th>
+      <th data-field="adm2" data-sortable="true" data-align="center" title="County, district, or local administrative area">Administration (2nd level)</th>
+      <th data-field="struc_type" data-sortable="true" data-align="center" title="Type of archaeological structure (e.g., burial, settlement, ritual site)">Structure type</th>
+      <th data-field="millennium" data-sortable="true" data-align="center" title="Time period in millennia before the Common Era (BCE)">Millennium BCE</th>
+      <th data-field="type" data-sortable="true" data-align="center" title="Category of personal adornment item (e.g., bead, pendant, bracelet)">Item type</th>
+      <th data-field="raw_material" data-sortable="true" data-align="center" title="Material the item is made from (e.g., amber, bone, shell)">Raw material</th>
+      <th data-field="n_items" data-sortable="true"data-align="center" title="Total number of items found at this structure">Total items</th>
     </tr>
   </thead>
 </table>
@@ -104,7 +149,7 @@
 </div>
 
 </div>
-
+</main>
 
 <footer class=" text-center text-white">
   
@@ -197,6 +242,34 @@
       data-cookie="CookieInfoScript"
       data-text-align="center"
       data-close-text="Got it!">
+    </script>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading database...</div>
+    </div>
+
+    <!-- Loading control script -->
+    <script>
+      // Show loading overlay initially
+      document.getElementById('loadingOverlay').style.display = 'flex';
+
+      // Hide loading when table finishes loading
+      $(document).ready(function() {
+        $('#table').on('load-success.bs.table', function() {
+          document.getElementById('loadingOverlay').style.display = 'none';
+        });
+
+        $('#table').on('load-error.bs.table', function() {
+          document.getElementById('loadingOverlay').style.display = 'none';
+        });
+
+        // Hide loading after 10 seconds as fallback
+        setTimeout(function() {
+          document.getElementById('loadingOverlay').style.display = 'none';
+        }, 10000);
+      });
     </script>
 
 </body>
