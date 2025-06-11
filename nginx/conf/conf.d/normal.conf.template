@@ -27,6 +27,14 @@ server {
     add_header Content-Security-Policy "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval';" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
+    # Shared resources (CSS, JS, etc.) - accessible from all applications
+    location /shared/ {
+        root /usr/share/nginx/html;
+        access_log off;
+        expires 1d;
+        add_header Cache-Control "public, no-transform";
+    }
+
     # Home application (root)
     location / {
         root /usr/share/nginx/html/home;

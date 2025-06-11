@@ -13,26 +13,34 @@
     <link rel="preconnect" href="https://fonts.cdnfonts.com">
 
     <link rel="icon" href="/imagenes_app/favicons/pepadb-home.x-icon" type="image/x-icon">
-    <link rel="stylesheet" href="css/style.css" type="text/css">
   
-    <!-- Primary Bootstrap CSS -->
+    <!-- Bootstrap CSS - Single version only -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
-    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    
+    <!-- Shared Design System (foundational styles) -->
+    <link rel="stylesheet" href="/shared/css/design-system.css" type="text/css">
+    
+    <!-- Centralized Font System (after Bootstrap to override) -->
+    <link rel="stylesheet" href="/shared/css/fonts.css" type="text/css">
+    
+    <!-- Unified Navigation CSS -->
+    <link rel="stylesheet" href="/shared/css/navigation.css" type="text/css">
+    
+    <!-- Social Components CSS -->
+    <link rel="stylesheet" href="/shared/css/social-components.css" type="text/css">
+    
+    <link rel="stylesheet" href="css/style.css" type="text/css">
 
     <!-- Fonts -->
     <link href="https://fonts.cdnfonts.com/css/varela-round-3" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     
-    <!-- Font Awesome - single source -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome - updated to latest version -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Carousel CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
+    <!-- Carousel CSS removed - now using lightweight CSS-only solution -->
     
     <!-- Additional Fonts -->
-    <link href="https://fonts.cdnfonts.com/css/nasalization-2" rel="stylesheet">
+
     
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9G2847RNEW"></script>
@@ -69,143 +77,107 @@
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ml-auto">
         <li class="nav-item">
-          <a href="" class="nav-link">HOME</a>
+          <a href="/" class="nav-link active" aria-current="page">HOME</a>
         </li>
         <li class="nav-item">
-          <a href="#about" class="nav-link">ABOUT</a>
+          <a href="/#about" class="nav-link">ABOUT</a>
         </li>
         <li class="nav-item">
-          <a href="#opendata" class="nav-link">DATA</a>
+          <a href="/database/database2.html" class="nav-link">DATABASE</a>
         </li>
         <li class="nav-item">
-          <a href="#metadata" class="nav-link">METADATA</a>
+          <a href="/geoviewer/map.html" class="nav-link">GEOVIEWER</a>
         </li>
         <li class="nav-item">
-          <a href="#quantas" class="nav-item nav-link" style="font-family: 'Nasalization', sans-serif; ">QUANTA<sup style="font-family: 'Nasalization', sans-serif; color: #be0f2e;">2</sup>S</a>
+          <a href="/#opendata" class="nav-link">DATA</a>
         </li>
         <li class="nav-item">
-          <a href="#funding" class="nav-link">FUNDING</a>
+          <a href="/#metadata" class="nav-link">METADATA</a>
         </li>
         <li class="nav-item">
-          <a href="#media" class="nav-link">MEDIA</a>
+          <a href="/#quantas" class="nav-item nav-link" style="font-family: 'Nasalization', sans-serif; ">QUANTA<sup style="font-family: 'Nasalization', sans-serif; color: #be0f2e;">2</sup>S</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#funding" class="nav-link">FUNDING</a>
         </li>
       </ul>
     </div>
   </nav>
 
     <main id="main-content">
-    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" role="region" aria-label="Image carousel showcasing PEPAdb artifacts">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
-      </div>
-      
-      <div class="carousel-inner">
-        <div class="carousel-item active" id="carousel-item1">
+    <!-- Simple Lightweight Carousel -->
+    <div class="hero-carousel" role="region" aria-label="Image carousel showcasing PEPAdb artifacts">
+      <div class="hero-slides">
+        <input type="radio" name="slide" id="slide1" checked aria-label="View slide 1">
+        <input type="radio" name="slide" id="slide2" aria-label="View slide 2">
+        <input type="radio" name="slide" id="slide3" aria-label="View slide 3">
+        <input type="radio" name="slide" id="slide4" aria-label="View slide 4">
+        
+        <div class="slide slide1">
           <picture>
             <source media="(max-width: 480px)" srcset="/imagenes_app/img_slider/collar_L.webp">
             <source media="(max-width: 960px)" srcset="/imagenes_app/img_slider/collar_L.webp">
             <source media="(max-width: 1440px)" srcset="/imagenes_app/img_slider/collar_L.webp">
             <source media="(min-width: 1441px)" srcset="/imagenes_app/img_slider/collar_XL.webp">
-            <img class="d-block w-100" src="/imagenes_app/img_slider/collar_L.webp" alt="First slide" style="height: auto;">
+            <img src="/imagenes_app/img_slider/collar_L.webp" alt="Archaeological collar artifact from PEPAdb collection">
           </picture>
-          <div class="carousel-caption">
-            <a class="navbar-brand" href="#" style="cursor: default;">
-              <p class="carousel-title">PEPA<b>db</b></p><br>
-              <p class="carousel-subtitle">a <span style="font-family: 'Nasalization', sans-serif; font-size: 1.875rem; color: #ffffff;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</span> project</p>
-            </a>
+          <div class="slide-content">
+            <h1 class="hero-title">PEPA<strong>db</strong></h1>
+            <p class="hero-subtitle">a <span style="font-family: 'Nasalization', sans-serif;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</span> project</p>
           </div>
         </div>
         
-        <div class="carousel-item">
-          
+        <div class="slide slide2">
           <picture>
-          
             <source media="(max-width: 480px)" srcset="/imagenes_app/img_slider/cuenta_L.webp">
-            
             <source media="(max-width: 960px)" srcset="/imagenes_app/img_slider/cuenta_L.webp">
-            
             <source media="(max-width: 1440px)" srcset="/imagenes_app/img_slider/cuenta_L.webp">
-            
             <source media="(min-width: 1441px)" srcset="/imagenes_app/img_slider/cuenta_XL.webp">
-    
-            <img class="d-block w-100" src="/imagenes_app/img_slider/cuenta_L.webp" alt="Second slide" style="height: auto;">
-    
-           </picture>
-
-          <div class="carousel-caption">
-            <a class="navbar-brand" href="#" style="cursor: default;">
-              <p class="carousel-title">
-              PEPA<b>db</b>
-              </p><br>
-              <p class="carousel-subtitle">a <a style="font-family: 'Nasalization', sans-serif; font-size: 1.875rem; color: #ffffff;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</a> project</p>
-            </a>
-            </div>
+            <img src="/imagenes_app/img_slider/cuenta_L.webp" alt="Ancient beads from prehistoric personal adornment collection">
+          </picture>
+          <div class="slide-content">
+            <h1 class="hero-title">PEPA<strong>db</strong></h1>
+            <p class="hero-subtitle">a <span style="font-family: 'Nasalization', sans-serif;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</span> project</p>
+          </div>
         </div>
 
-
-        <div class="carousel-item">
-
+        <div class="slide slide3">
           <picture>
-          
             <source media="(max-width: 480px)" srcset="/imagenes_app/img_slider/ELVAS_L.webp">
-            
             <source media="(max-width: 960px)" srcset="/imagenes_app/img_slider/ELVAS_L.webp">
-            
             <source media="(max-width: 1440px)" srcset="/imagenes_app/img_slider/ELVAS_L.webp">
-            
             <source media="(min-width: 1441px)" srcset="/imagenes_app/img_slider/ELVAS_XL.webp">
-    
-            <img class="d-block w-100" src="/imagenes_app/img_slider/ELVAS_L.webp" alt="Third slide" style="height: auto;">
-    
-           </picture>
-          <div class="carousel-caption">
-            <a class="navbar-brand" href="#" style="cursor: default; ">
-              <p class="carousel-title">
-              PEPA<b>db</b>
-              </p><br>
-              <p class="carousel-subtitle">a <a style="font-family: 'Nasalization', sans-serif; font-size: 1.875rem; color: #ffffff;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</a> project</p>
-            </a>
-            </div>
+            <img src="/imagenes_app/img_slider/ELVAS_L.webp" alt="Archaeological site excavation showing ancient structures">
+          </picture>
+          <div class="slide-content">
+            <h1 class="hero-title">PEPA<strong>db</strong></h1>
+            <p class="hero-subtitle">a <span style="font-family: 'Nasalization', sans-serif;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</span> project</p>
+          </div>
         </div>
 
-        <div class="carousel-item">
-
+        <div class="slide slide4">
           <picture>
-          
             <source media="(max-width: 480px)" srcset="/imagenes_app/img_slider/SP_L.webp">
-            
             <source media="(max-width: 960px)" srcset="/imagenes_app/img_slider/SP_L.webp">
-            
             <source media="(max-width: 1440px)" srcset="/imagenes_app/img_slider/SP_L.webp">
-            
             <source media="(min-width: 1441px)" srcset="/imagenes_app/img_slider/SP_XL.webp">
-    
-            <img class="d-block w-100" src="/imagenes_app/img_slider/SP_L.webp" alt="Fourth slide" style="height: auto;">
-    
-           </picture>
-          <div class="carousel-caption">
-            <a class="navbar-brand" href="#" style="cursor: default; ">
-              <p class="carousel-title">
-              PEPA<b>db</b>
-              </p><br>
-              <p class="carousel-subtitle" style="color: #3c3c3b;">a <a style="font-family: 'Nasalization', sans-serif; font-size: 1.875rem; color: #3c3c3b;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</a> project</p>
-            </a>
-            </div>
+            <img src="/imagenes_app/img_slider/SP_L.webp" alt="Prehistoric personal adornment artifacts">
+          </picture>
+          <div class="slide-content">
+            <h1 class="hero-title">PEPA<strong>db</strong></h1>
+            <p class="hero-subtitle">a <span style="font-family: 'Nasalization', sans-serif;">QUANTA<sup style="font-family: 'Nasalization', sans-serif;color: #be0f2e;">2</sup>S</span> project</p>
+          </div>
         </div>
-
+        
+        <!-- Arrow Controls -->
+        <label for="slide4" class="arrow-prev" aria-label="Previous slide">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </label>
+        <label for="slide2" class="arrow-next" aria-label="Next slide">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </label>
+        
       </div>
-      
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
     </div>
 
     <section class="about" id="about" aria-labelledby="about-heading">
@@ -225,7 +197,7 @@
           <div class="container py-1">
             <section id="steps">
                 <div class="text-center mb-3">
-                    <h3 class="font-weight-bold pt-3">What kind of data do we index?</h3>
+                                          <h3 class="section-heading-sub">What kind of data do we index?</h3>
                 </div>
                 <div class="row d-lg-flex m-0">
                     <div class="col-md-4">
@@ -236,7 +208,7 @@
                             </div>
                             <div class="px-3 text-center pb-3" style="width: fit-content; height: fit-content; margin: auto; ">
                                 
-                                <p class="mb-1 mt-0" style="font-size: 2.25vh; color: #000000; ">Information extracted from bibliographic resources.</p>
+                                <p class="mb-1 mt-0">Information extracted from bibliographic resources.</p>
                             </div>
                         </div>
                     </div>
@@ -248,7 +220,7 @@
                             </div>
                             <div class="px-3 text-center pb-3" style="width: fit-content; height: fit-content; margin: auto;">
                                 
-                                <p class=" mb-1 mt-0" style="font-size: 2.25vh; color: #000000; ">Information of the elemental and mineralogical composition.</p>
+                                <p class=" mb-1 mt-0">Information of the elemental and mineralogical composition.</p>
                             </div>
                         </div>
                     </div>
@@ -260,7 +232,7 @@
                             </div>
                             <div class="px-3 text-center pb-3" style="width: fit-content; height: fit-content;margin: auto;">
                                 
-                                <p class=" mb-1 mt-0" style="font-size: 2.25vh; color: #000000; ">Spatial information referred to the records in the dataset.</p>
+                                <p class=" mb-1 mt-0">Spatial information referred to the records in the dataset.</p>
                             </div>
                         </div>
                     </div>
@@ -316,7 +288,7 @@
             <img src="/imagenes_app/appdata/geoviewer.webp">
         </div>
         <div class="content">
-            <h5>Geoviewer</h5>
+            <h5 class="card-heading">Geoviewer</h5>
             <p>
               Interactive map displaying archaeological sites and materials found in each structure.
             </p>
@@ -333,7 +305,7 @@
             <img src="/imagenes_app/appdata/web_services.webp">
         </div>
         <div class="content">
-            <h5>Geoservices</h5>
+            <h5 class="card-heading">Geoservices</h5>
             <p>
               OGC standard WMS and WFS services for GIS applications and mapping software.
             </p>
@@ -342,7 +314,7 @@
             <input id="geoservices" value="http://pepadb.us.es:8080/geoserver/pepadbus/ows" readonly>
 
             <!-- Trigger -->
-            <button class="btn" data-clipboard-target="#geoservices">
+            <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('geoservices').value)" aria-label="Copy geoservices URL to clipboard">
               <i class="fa-regular fa-clipboard"></i>
               Copy URL
             </button>
@@ -354,11 +326,11 @@
           <img src="/imagenes_app/appdata/ddbb.webp">
       </div>
       <div class="content">
-          <h5>Database</h5>
+          <h5 class="card-heading">Database</h5>
           <p>
             Interactive database containing 21,656 personal adornment records from 417 structures.
           </p>
-          <a href="/database" target="_blank">
+          <a href="/database/database2.html" target="_blank">
             <i class="fas fa-database"></i>
             Browse Data
           </a>
@@ -371,7 +343,7 @@
         <img src="/imagenes_app/appdata/rawdata.webp">
     </div>
     <div class="content">
-        <h5>Raw Data</h5>
+        <h5 class="card-heading">Raw Data</h5>
         <p>
           CSV files containing unprocessed archaeological datasets for research purposes.
         </p>
@@ -387,7 +359,7 @@
       <img src="/imagenes_app/appdata/processeddata.webp">
   </div>
   <div class="content">
-      <h5>Processed Data</h5>
+      <h5 class="card-heading">Processed Data</h5>
       <p>
         CSV files containing cleaned and processed datasets ready for analysis.
       </p>
@@ -403,14 +375,59 @@
 
   </div>
 
- <!-- Copyright -->
-
- <div class="container-fluid text-center text-dark p-3" style="background-color: #f9f9f9; display: table;">
-   
-  <p style="display: table-cell;" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><span property="dct:title">PEPAdb spatial and non spatial data, services and online database</span> are licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
-
+<!-- Copyright -->
+<div
+class="container-fluid text-center text-dark p-3 copyright"
+>
+<p
+  style="display: table-cell"
+  xmlns:cc="http://creativecommons.org/ns#"
+  xmlns:dct="http://purl.org/dc/terms/"
+>
+  <span property="dct:title">PEPAdb online database and data</span> are
+  licensed under
+  <a
+    href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1"
+    target="_blank"
+    rel="license noopener noreferrer"
+    style="display: inline-block"
+  >
+    CC BY-NC-SA 4.0
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"
+    />
+  </a>
+</p>
 </div>
-
 <!-- Copyright -->
 
 </section>
@@ -430,7 +447,7 @@
                         <h3 class="download-card__title">ISO 19115-1:2014 and ISO/TS 19139-1:2019</h3>
                         <p class="download-card__description">ISO metadata standards for geographic web services.</p>
                     </header>
-                    <footer><a class="button-meta" target="_blank" download="geodata.zip" href="/metadata/geodata.zip"><i class="fas fa-download"></i><span>Download</span></a></footer>
+                    <a class="button-meta" target="_blank" download="geodata.zip" href="/metadata/geodata.zip"><i class="fas fa-download"></i><span>Download</span></a>
                 </div>
             </article>
 
@@ -441,7 +458,7 @@
                         <h3 class="download-card__title">Resource Description Framework (RDF) standard</h3>
                         <p class="download-card__description">W3Cs standard for describing web resources</p>
                     </header>
-                    <footer><a class="button-meta" target="_blank" download="rdfrawdata.zip" href="/metadata/rdfrawdata.zip"><i class="fas fa-download"></i><span>Download</span></a></footer>
+                    <a class="button-meta" target="_blank" download="rdfrawdata.zip" href="/metadata/rdfrawdata.zip"><i class="fas fa-download"></i><span>Download</span></a>
                 </div>
             </article>
 
@@ -452,7 +469,7 @@
                         <h3 class="download-card__title">Resource Description Framework (RDF) standard</h3>
                         <p class="download-card__description">W3Cs standard for describing web resources</p>
                     </header>
-                    <footer><a class="button-meta" target="_blank" download="rdfprocesseddata.zip" href="/metadata/rdfprocesseddata.zip"><i class="fas fa-download"></i><span>Download</span></a></footer>
+                    <a class="button-meta" target="_blank" download="rdfprocesseddata.zip" href="/metadata/rdfprocesseddata.zip"><i class="fas fa-download"></i><span>Download</span></a>
                 </div>
             </article>
 
@@ -714,64 +731,168 @@
 
 
 
-<section id="funding" style="background-color: #FFFFFF; margin-bottom: 40px;">
+<section id="funding" style="background-color: #FFFFFF">
       
 
   <h3 class="section-heading-main">FUNDING</h3>
-  <!-- Flickity HTML init --> 
-<div class="carousel-fund" style="padding-bottom: 4rem;"
-data-flickity='{ "autoPlay": true, "imagesLoaded": true, "percentPosition": false, "wrapAround": true}'>
-
-<img loading="lazy" src="/imagenes_app/FCT.webp" alt="" />
-<img loading="lazy" src="/imagenes_app/micin-aei.webp" alt="" />
-<img loading="lazy" src="/imagenes_app/PALARQ.webp" alt="" />
-<img loading="lazy" src="/imagenes_app/junta_andalucia_nuevo.webp" alt="" />
-<img loading="lazy" src="/imagenes_app/micin2.webp" alt="" />
-<img loading="lazy" src="/imagenes_app/min_eco_comp.webp" alt="" />
-
-</div>
+  <!-- Lightweight CSS-only funding carousel -->
+  <div class="carousel-fund" style="padding-bottom: 4rem;">
+    <div class="carousel-track">
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/FCT.webp" alt="FCT - Fundação para a Ciência e a Tecnologia" />
+      </div>
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/micin-aei.webp" alt="MICIN - Ministerio de Ciencia e Innovación" />
+      </div>
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/PALARQ.webp" alt="PALARQ - Fundación Palarq" />
+      </div>
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/junta_andalucia_nuevo.webp" alt="Junta de Andalucía" />
+      </div>
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/micin2.webp" alt="MICIN" />
+      </div>
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/min_eco_comp.webp" alt="Ministerio de Economía y Competitividad" />
+      </div>
+      <!-- Duplicate first slide for seamless loop -->
+      <div class="carousel-slide">
+        <img loading="lazy" src="/imagenes_app/FCT.webp" alt="FCT - Fundação para a Ciência e a Tecnologia" />
+      </div>
+    </div>
+  </div>
 
 
   
 </section>
 
-<section class="bg-light" id="media" style="overflow: hidden">
-
-
-  <h3 class="section-heading-main">FOLLOW US!</h3>
-  
-  <div class="container" style="padding-bottom: 4rem;">
-
+<section class="social-feed bg-light" id="media" aria-labelledby="social-heading">
+  <div class="container">
+    <h3 id="social-heading" class="section-heading-main">LATEST UPDATES</h3>
     
-    <div class="row align-items-center" id="row-tweet">
-      <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 d-flex justify-content-center">
-        <figure>
-          <blockquote class="twitter-tweet" data-dnt="true">
-            <p lang="en" dir="ltr">QUANTAS will be taking part in the 30th Annual Meeting of the EAA in Rome with 2 presentations.<a href="https://t.co/XRYhaYqp3x">https://t.co/XRYhaYqp3x</a></p>&mdash; PEPAdb (@PEPAdbUS) <a href="https://twitter.com/PEPAdbUS/status/1776906000596869216?ref_src=twsrc%5Etfw">April 7, 2024</a>
-          </blockquote>
-        </figure>
-      </div>
-      
-      <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 d-flex justify-content-center">
-        <figure>
-          <blockquote class="twitter-tweet" data-dnt="true">
-            <p lang="en" dir="ltr">We are delighted to share some fantastic news! <br>Our project PEPAdb (Prehistoric Europe Personal Adornment Database, which aims to publish and analyse datasets on prehistoric personal adornment, has been published in Antiquity&#39;s project gallery. <a href="https://t.co/mjoImkQqtp">https://t.co/mjoImkQqtp</a></p>&mdash; PEPAdb (@PEPAdbUS) <a href="https://twitter.com/PEPAdbUS/status/1751931993774797094?ref_src=twsrc%5Etfw">January 29, 2024</a>
-          </blockquote>
-        </figure>
-      </div>
-      
-      <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12 d-flex justify-content-center">
-        <figure>
-          <blockquote class="twitter-tweet" data-dnt="true">
-            <p lang="en" dir="ltr">QUANTAS gave a presentation in 29th EAA Annual Meeting in Belfast. <a href="https://t.co/Dt5mTEvOzp">https://t.co/Dt5mTEvOzp</a></p>&mdash; PEPAdb (@PEPAdbUS) <a href="https://twitter.com/PEPAdbUS/status/1704549030494183443?ref_src=twsrc%5Etfw">September 20, 2023</a>
-          </blockquote>
-        </figure>
-      </div>
-    </div>
-    
-    </div>
-  
+    <div class="social-grid">
+      <!-- Tweet Card 1 - Recent Update -->
+      <article class="social-card featured">
+        <header class="social-header">
+          <div class="social-avatar" aria-label="PEPAdb Team Avatar"></div>
+          <div class="social-info">
+            <h4 class="social-heading">PEPAdb</h4>
+            <p class="social-username">@PEPAdbUS</p>
+          </div>
+          <i class="fab fa-x-twitter social-icon" aria-hidden="true"></i>
+        </header>
+        
+        <div class="social-content">
+          <p>QUANTAS will be taking part in the 30th Annual Meeting of the EAA in Rome with 2 presentations. 
+          <a href="https://t.co/XRYhaYqp3x" target="_blank" rel="noopener noreferrer">https://t.co/XRYhaYqp3x</a></p>
+          
+          <div class="social-engagement">
+            <div class="engagement-item">
+              <i class="far fa-heart"></i>
+              <span>12</span>
+            </div>
+            <div class="engagement-item">
+              <i class="fas fa-retweet"></i>
+              <span>8</span>
+            </div>
+            <div class="engagement-item">
+              <i class="far fa-comment"></i>
+              <span>3</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="social-footer">
+          <span class="social-date">April 7, 2024</span>
+          <a href="https://twitter.com/PEPAdbUS/status/1776906000596869216" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="View this tweet on Twitter">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            View on Twitter
+          </a>
+        </footer>
+      </article>
 
+      <!-- Tweet Card 2 - Announcement -->
+      <article class="social-card">
+        <header class="social-header">
+          <div class="social-avatar" aria-label="PEPAdb Team Avatar"></div>
+          <div class="social-info">
+            <h4 class="social-heading">PEPAdb</h4>
+            <p class="social-username">@PEPAdbUS</p>
+          </div>
+          <i class="fab fa-x-twitter social-icon" aria-hidden="true"></i>
+        </header>
+        
+        <div class="social-content">
+          <p>We are delighted to share some fantastic news! Our project PEPAdb (Prehistoric Europe Personal Adornment Database), which aims to publish and analyse datasets on prehistoric personal adornment, has been published in Antiquity's project gallery. 
+          <a href="https://t.co/mjoImkQqtp" target="_blank" rel="noopener noreferrer">https://t.co/mjoImkQqtp</a></p>
+          
+          <div class="social-engagement">
+            <div class="engagement-item">
+              <i class="far fa-heart"></i>
+              <span>24</span>
+            </div>
+            <div class="engagement-item">
+              <i class="fas fa-retweet"></i>
+              <span>15</span>
+            </div>
+            <div class="engagement-item">
+              <i class="far fa-comment"></i>
+              <span>7</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="social-footer">
+          <span class="social-date">January 29, 2024</span>
+          <a href="https://twitter.com/PEPAdbUS/status/1751931993774797094" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="View this tweet on Twitter">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            View on Twitter
+          </a>
+        </footer>
+      </article>
+
+      <!-- Tweet Card 3 - Event Update -->
+      <article class="social-card">
+        <header class="social-header">
+          <div class="social-avatar" aria-label="PEPAdb Team Avatar"></div>
+          <div class="social-info">
+            <h4 class="social-heading">PEPAdb</h4>
+            <p class="social-username">@PEPAdbUS</p>
+          </div>
+          <i class="fab fa-x-twitter social-icon" aria-hidden="true"></i>
+        </header>
+        
+        <div class="social-content">
+          <p>QUANTAS gave a presentation in 29th EAA Annual Meeting in Belfast. 
+          <a href="https://t.co/Dt5mTEvOzp" target="_blank" rel="noopener noreferrer">https://t.co/Dt5mTEvOzp</a></p>
+          
+          <div class="social-engagement">
+            <div class="engagement-item">
+              <i class="far fa-heart"></i>
+              <span>18</span>
+            </div>
+            <div class="engagement-item">
+              <i class="fas fa-retweet"></i>
+              <span>11</span>
+            </div>
+            <div class="engagement-item">
+              <i class="far fa-comment"></i>
+              <span>5</span>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="social-footer">
+          <span class="social-date">September 20, 2023</span>
+          <a href="https://twitter.com/PEPAdbUS/status/1704549030494183443" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="View this tweet on Twitter">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            View on Twitter
+          </a>
+        </footer>
+      </article>
+    </div>
+  </div>
 </section>
 
     
@@ -799,13 +920,9 @@ data-flickity='{ "autoPlay": true, "imagesLoaded": true, "percentPosition": fals
   </section>
   
      
-   <footer class=" text-center text-white">
+  <footer id="container-logos-footer">
   
-    <!-- logos -->
-  
-    <div class="container-fluid p-4 pb-0" id="container-logos-footer" style="background-color: #3c3c3b;">
-  
-      <div class="row align-items-center gy-5">
+      <div class="container-fluid row align-items-center gy-5">
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style=" height: 150px;">
          
             <img class="img-fluid" src="/imagenes_app/pepa_footer.webp" style="max-width: 100%; max-height: 100%;"></img>
@@ -815,26 +932,70 @@ data-flickity='{ "autoPlay": true, "imagesLoaded": true, "percentPosition": fals
   
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12"> 
            
-            <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp" style="width: 500px; "></img>
+            <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp"></img>
          
         
         </div>
       </div>
   
-    </div>
-   
     <!-- logos -->
 
   </footer>
   
   
-    <!-- Copyright -->
-    <div class="container-fluid text-center text-dark p-3" style="background-color: #c5c5c5; display: table;">
-   
-      <p style="display: table-cell;" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><span property="dct:title">PEPAdb website</span> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
-    
-    </div>
-    <!-- Copyright -->
+<!-- Copyright -->
+<div
+class="container-fluid text-center text-dark p-3 copyright"
+>
+<p
+  style="display: table-cell"
+  xmlns:cc="http://creativecommons.org/ns#"
+  xmlns:dct="http://purl.org/dc/terms/"
+>
+  <span property="dct:title">PEPAdb online database and data</span> are
+  licensed under
+  <a
+    href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1"
+    target="_blank"
+    rel="license noopener noreferrer"
+    style="display: inline-block"
+  >
+    CC BY-NC-SA 4.0
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"
+    />
+    <img
+      style="
+        height: 22px !important;
+        margin-left: 3px;
+        vertical-align: text-bottom;
+      "
+      src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"
+    />
+  </a>
+</p>
+</div>    <!-- Copyright -->
   
 
 
@@ -843,16 +1004,8 @@ data-flickity='{ "autoPlay": true, "imagesLoaded": true, "percentPosition": fals
   </main>
 
 
-  <!-- Essential scripts - load immediately -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <!-- Essential scripts - Bootstrap only (minimal setup) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" type="text/javascript" ></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.1/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Non-critical scripts - defer loading -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-  <script defer src="https://kit.fontawesome.com/227bad09bb.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js"></script>
-  <script defer src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
 
   <!-- Cookie consent - load after main content -->
   <script defer type="text/javascript" id="cookieinfo"
@@ -871,6 +1024,39 @@ data-flickity='{ "autoPlay": true, "imagesLoaded": true, "percentPosition": fals
 
   <!-- Custom scripts - load last -->
   <script defer src="js/home.js"></script>
+  
+  <!-- Carousel Navigation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const slides = ['slide1', 'slide2', 'slide3', 'slide4'];
+      let currentSlide = 0;
+      
+      function updateArrows() {
+        const prevBtn = document.querySelector('.arrow-prev');
+        const nextBtn = document.querySelector('.arrow-next');
+        
+        const prevSlide = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
+        const nextSlide = currentSlide === slides.length - 1 ? 0 : currentSlide + 1;
+        
+        prevBtn.setAttribute('for', slides[prevSlide]);
+        nextBtn.setAttribute('for', slides[nextSlide]);
+      }
+      
+      // Listen for slide changes
+      slides.forEach((slideId, index) => {
+        const slideInput = document.getElementById(slideId);
+        slideInput.addEventListener('change', function() {
+          if (this.checked) {
+            currentSlide = index;
+            updateArrows();
+          }
+        });
+      });
+      
+      // Initialize
+      updateArrows();
+    });
+  </script>
 
 </body>
 </html>

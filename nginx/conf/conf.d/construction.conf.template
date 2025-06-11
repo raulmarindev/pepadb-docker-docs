@@ -30,6 +30,14 @@ server {
     # Set document root
     root /usr/share/nginx/html;
 
+    # Shared resources (CSS, JS, etc.) - accessible from all applications
+    location /shared/ {
+        root /usr/share/nginx/html;
+        access_log off;
+        expires 1d;
+        add_header Cache-Control "public, no-transform";
+    }
+
     # Under construction page for main routes
     location = / {
         try_files /under-construction.html /under-construction.html;

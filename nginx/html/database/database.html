@@ -16,13 +16,13 @@
     
     <link href="https://cdn.jsdelivr.net/gh/akottr/dragtable@master/dragtable.min.css" rel="stylesheet">
     <link href="https://unpkg.com/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.21.4/dist/themes/materialize/bootstrap-table-materialize.min.css">
-    <link href="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.24.1/dist/themes/materialize/bootstrap-table-materialize.min.css">
+    <link href="https://unpkg.com/bootstrap-table@1.24.1/dist/bootstrap-table.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
     <link href="https://rawgit.com/vitalets/x-editable/master/dist/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.21.4/extensions/filter-control/bootstrap-table-filter-control.min.css" integrity="sha512-3wnb7LWbjgtAbFFhszzC2PrPQ5fo1OnqRJHd9QYn+8UCMWMqQQrl5BZBJQx+cluqVIaszGF0MyEefoMC0Izxqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.24.1/extensions/filter-control/bootstrap-table-filter-control.min.css" integrity="sha512-3wnb7LWbjgtAbFFhszzC2PrPQ5fo1OnqRJHd9QYn+8UCMWMqQQrl5BZBJQx+cluqVIaszGF0MyEefoMC0Izxqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
     
     <link rel="stylesheet" href="css/styles.css" type="text/css">
 
@@ -34,31 +34,12 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(8px);
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 9999;
-    }
-
-    .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid #f3f3f3;
-      border-top: 4px solid #3c3c3b;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .loading-text {
-      margin-left: 15px;
-      font-size: 16px;
-      color: #3c3c3b;
     }
     </style>
 
@@ -67,20 +48,53 @@
   <!-- Skip Navigation Link for Accessibility -->
   <a href="#main-content" class="skip-link">Skip to database table</a>
 
-  <ul class="nav justify-content-end" style="background-color: #3c3c3b;" role="navigation" aria-label="Database navigation">
-    
-    <li class="nav-item">
-      <a class="nav-link" href="/" style="color:#fff; font-weight: bold; font-size: 1.1rem;">PEPA<strong>db</strong></a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link active" aria-current="page" target=_blank href="/" style="color:#fff">Home</a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" target=_blank href="/database/README.md" style="color:#fff">Documentation</a>
-    </li>
-   
-   
-  </ul>
+  <nav class="navbar fixed-top navbar-expand-sm navbar-dark custom_nav stroke" role="navigation" aria-label="Main navigation">
+  
+  <a href="https://twitter.com/PEPAdbUS" target="_blank" class="nav-item nav-link" aria-label="Follow us on Twitter"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i></a>
+  <a href="https://www.linkedin.com/in/pepadb-us-090b51289/" target="_blank" class="nav-item nav-link" aria-label="Follow us on LinkedIn"><i class="fa-brands fa-linkedin-in fa-lg" aria-hidden="true"></i></a>
+  
+     
+    <button class="navbar-toggler" 
+      type="button" 
+      data-bs-toggle="collapse" 
+      data-bs-target="#nav" 
+      aria-controls="nav" 
+      aria-expanded="false" 
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a href="/" class="nav-link">HOME</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#about" class="nav-link">ABOUT</a>
+        </li>
+        <li class="nav-item">
+          <a href="/database/database2.html" class="nav-link active" aria-current="page">DATABASE</a>
+        </li>
+        <li class="nav-item">
+          <a href="/geoviewer/map.html" class="nav-link">GEOVIEWER</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#opendata" class="nav-link">DATA</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#metadata" class="nav-link">METADATA</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#quantas" class="nav-item nav-link" style="font-family: 'Nasalization', sans-serif; ">QUANTA<sup style="font-family: 'Nasalization', sans-serif; color: #be0f2e;">2</sup>S</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#funding" class="nav-link">FUNDING</a>
+        </li>
+        <li class="nav-item">
+          <a href="/#media" class="nav-link">MEDIA</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
 
   
 
@@ -95,53 +109,61 @@
   role="table"
   aria-label="Archaeological database containing personal adornment records"
   data-toggle="table"
-  data-show-toggle="false"
-  data-show-refresh="true"
+  data-show-toggle="true"
+  data-show-refresh="false"
   data-export-data-type="selected"
   data-show-export="true"
-  data-filter-control="false"
+  data-filter-control="true"
   data-show-search-clear-button="true"
   data-show-columns="true"
   data-click-to-select="false"
   data-show-copy-rows="true"
   data-key-events="true"
-  data-show-pagination-switch="true"
+  data-show-pagination-switch="false"
   data-pagination="true"
-  data-page-list="[15, 50, 100, ALL]"
-  data-page-size="15"
+  data-page-list="[10, 25, 50, 100, ALL]"
+  data-page-size="50"
   data-pagination-pre-text="Previous"
   data-pagination-next-text="Next"
   data-show-print="true"
   data-print-as-filtered-and-sorted-on-ui="true"
   data-show-multi-sort="true"
-  data-show-jump-to="false"
-  data-reorderable-columns="true"
+  data-show-jump-to="true"
+  data-reorderable-columns="false"
   data-reorderable-rows="false"
   data-mobile-responsive="true"
-  data-card-view="true"
-  data-resizable="false"
+  data-card-view="false"
+  data-resizable="true"
   data-search="true"
-  data-strict-search="true"
+  data-strict-search="false"
   data-search-highlight="true"
   data-show-search-button="true"
   data-search-align="left"
   data-advanced-search="true"
   data-id-table="advancedTable"
-  data-show-fullscreen="false"
+  data-show-fullscreen="true"
   data-sort-name="structure"
+  data-sort-order="asc"
+  data-remember-order="true"
+  data-smart-display="true"
+  data-escape="false"
+  data-show-button-icons="true"
+  data-show-button-text="false"
+  data-buttons-align="right"
+  data-search-time-out="500"
   data-url="/api/frequency-table.php">
   <thead class="table #e0e0e0 grey lighten-2">
     <tr>
       <th data-field="state" data-checkbox="true"></th>
-      <th data-field="structure" data-sortable="true" data-align="center" title="Name of the archaeological site or structure where items were found">Archaeological structures</th>
-      <th data-field="country" data-sortable="true" data-align="center" title="Country where the archaeological site is located">Country</th>
-      <th data-field="adm1" data-sortable="true" data-align="center" title="State, region, or province within the country">Administration (1st level)</th>
-      <th data-field="adm2" data-sortable="true" data-align="center" title="County, district, or local administrative area">Administration (2nd level)</th>
-      <th data-field="struc_type" data-sortable="true" data-align="center" title="Type of archaeological structure (e.g., burial, settlement, ritual site)">Structure type</th>
-      <th data-field="millennium" data-sortable="true" data-align="center" title="Time period in millennia before the Common Era (BCE)">Millennium BCE</th>
-      <th data-field="type" data-sortable="true" data-align="center" title="Category of personal adornment item (e.g., bead, pendant, bracelet)">Item type</th>
-      <th data-field="raw_material" data-sortable="true" data-align="center" title="Material the item is made from (e.g., amber, bone, shell)">Raw material</th>
-      <th data-field="n_items" data-sortable="true"data-align="center" title="Total number of items found at this structure">Total items</th>
+      <th data-field="structure" data-sortable="true" data-align="center" data-filter-control="input" title="Name of the archaeological site or structure where items were found">Archaeological structures</th>
+      <th data-field="country" data-sortable="true" data-align="center" data-filter-control="select" title="Country where the archaeological site is located">Country</th>
+      <th data-field="adm1" data-sortable="true" data-align="center" data-filter-control="select" title="State, region, or province within the country">Administration (1st level)</th>
+      <th data-field="adm2" data-sortable="true" data-align="center" data-filter-control="select" title="County, district, or local administrative area">Administration (2nd level)</th>
+      <th data-field="struc_type" data-sortable="true" data-align="center" data-filter-control="select" title="Type of archaeological structure (e.g., burial, settlement, ritual site)">Structure type</th>
+      <th data-field="millennium" data-sortable="true" data-align="center" data-filter-control="select" title="Time period in millennia before the Common Era (BCE)">Millennium BCE</th>
+      <th data-field="type" data-sortable="true" data-align="center" data-filter-control="select" title="Category of personal adornment item (e.g., bead, pendant, bracelet)">Item type</th>
+      <th data-field="raw_material" data-sortable="true" data-align="center" data-filter-control="select" title="Material the item is made from (e.g., amber, bone, shell)">Raw material</th>
+      <th data-field="n_items" data-sortable="true" data-align="center" data-filter-control="input" title="Total number of items found at this structure">Total items</th>
     </tr>
   </thead>
 </table>
@@ -167,7 +189,7 @@
 
       <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12"> 
          
-          <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp" style="width: 500px; " loading="lazy"></img>
+          <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp" loading="lazy"></img>
        
       
       </div>
@@ -210,20 +232,20 @@
     <script defer src="https://unpkg.com/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
     
-    <!-- Bootstrap table and extensions -->
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/bootstrap-table.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.21.4/extensions/filter-control/bootstrap-table-filter-control.min.js" integrity="sha512-/h89z5K7yzd1hIhw94drUJKivJcDQ3e93pKwC9bxLgWWhO+cD0RxCplr6tccXu3S1gbowNTsPFcVt+KMdGLdKw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/export/bootstrap-table-export.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/copy-rows/bootstrap-table-copy-rows.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/key-events/bootstrap-table-key-events.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/print/bootstrap-table-print.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/multiple-sort/bootstrap-table-multiple-sort.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/page-jump-to/bootstrap-table-page-jump-to.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/reorder-columns/bootstrap-table-reorder-columns.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/mobile/bootstrap-table-mobile.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/resizable/bootstrap-table-resizable.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.21.4/dist/extensions/toolbar/bootstrap-table-toolbar.min.js"></script>
+    <!-- Bootstrap table and extensions - Updated to v1.24.1 -->
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/bootstrap-table.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/export/bootstrap-table-export.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/copy-rows/bootstrap-table-copy-rows.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/key-events/bootstrap-table-key-events.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/print/bootstrap-table-print.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/multiple-sort/bootstrap-table-multiple-sort.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/page-jump-to/bootstrap-table-page-jump-to.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-columns/bootstrap-table-reorder-columns.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/mobile/bootstrap-table-mobile.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/resizable/bootstrap-table-resizable.min.js"></script>
+    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/toolbar/bootstrap-table-toolbar.min.js"></script>
 
     <!-- Font Awesome Token  -->
     <script defer src="https://kit.fontawesome.com/227bad09bb.js" crossorigin="anonymous"></script>
@@ -244,10 +266,12 @@
       data-close-text="Got it!">
     </script>
 
-    <!-- Loading overlay -->
+    <!-- Modern Loading overlay -->
     <div id="loadingOverlay" class="loading-overlay">
-      <div class="spinner"></div>
-      <div class="loading-text">Loading database...</div>
+      <div class="loading-spinner-container">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading database...</div>
+      </div>
     </div>
 
     <!-- Loading control script -->
