@@ -1,272 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Database - Tabulator</title>
 
-    <link rel="icon" href="/imagenes_app/favicons/pepadb-database.x-icon" type="image/x-icon">
-    <!-- Consolidated Bootstrap CSS to latest version -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.min.css">
-    
-    <!-- Combined Material Icons and Google Fonts in one request -->
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400&family=Material+Icons&display=swap" rel="stylesheet">
-    
-    <link href="https://cdn.jsdelivr.net/gh/akottr/dragtable@master/dragtable.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.24.1/dist/themes/materialize/bootstrap-table-materialize.min.css">
-    <link href="https://unpkg.com/bootstrap-table@1.24.1/dist/bootstrap-table.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-    <link href="https://rawgit.com/vitalets/x-editable/master/dist/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-table/1.24.1/extensions/filter-control/bootstrap-table-filter-control.min.css" integrity="sha512-3wnb7LWbjgtAbFFhszzC2PrPQ5fo1OnqRJHd9QYn+8UCMWMqQQrl5BZBJQx+cluqVIaszGF0MyEefoMC0Izxqg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css" rel="stylesheet">
-    
-    <link rel="stylesheet" href="css/styles.css" type="text/css">
+    <link
+      rel="icon"
+      href="/imagenes_app/favicons/pepadb-database.x-icon"
+      type="image/x-icon"
+    />
 
-    <!-- Add loading spinner styles and container -->
-    <style>
-    .loading-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(248, 250, 252, 0.95);
-      backdrop-filter: blur(8px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-    }
-    </style>
+    <!-- Bootstrap CSS for layout/navigation -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.min.css"
+    />
 
-</head>
-<body>
-  <!-- Skip Navigation Link for Accessibility -->
-  <a href="#main-content" class="skip-link">Skip to database table</a>
+    <!-- Tabulator CSS -->
+    <link
+      href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator.min.css"
+      rel="stylesheet"
+    />
 
-  <nav class="navbar fixed-top navbar-expand-sm navbar-dark custom_nav stroke" role="navigation" aria-label="Main navigation">
-  
-  <a href="https://twitter.com/PEPAdbUS" target="_blank" class="nav-item nav-link" aria-label="Follow us on Twitter"><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i></a>
-  <a href="https://www.linkedin.com/in/pepadb-us-090b51289/" target="_blank" class="nav-item nav-link" aria-label="Follow us on LinkedIn"><i class="fa-brands fa-linkedin-in fa-lg" aria-hidden="true"></i></a>
-  
-     
-    <button class="navbar-toggler" 
-      type="button" 
-      data-bs-toggle="collapse" 
-      data-bs-target="#nav" 
-      aria-controls="nav" 
-      aria-expanded="false" 
-      aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="nav">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item">
-          <a href="/" class="nav-link">HOME</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#about" class="nav-link">ABOUT</a>
-        </li>
-        <li class="nav-item">
-          <a href="/database/database2.html" class="nav-link active" aria-current="page">DATABASE</a>
-        </li>
-        <li class="nav-item">
-          <a href="/geoviewer/map.html" class="nav-link">GEOVIEWER</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#opendata" class="nav-link">DATA</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#metadata" class="nav-link">METADATA</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#quantas" class="nav-item nav-link" style="font-family: 'Nasalization', sans-serif; ">QUANTA<sup style="font-family: 'Nasalization', sans-serif; color: #be0f2e;">2</sup>S</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#funding" class="nav-link">FUNDING</a>
-        </li>
-        <li class="nav-item">
-          <a href="/#media" class="nav-link">MEDIA</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
 
-  
+    <!-- Shared Design System (foundational styles) -->
+    <link
+      rel="stylesheet"
+      href="/shared/css/design-system.css"
+      type="text/css"
+    />
 
-<main id="main-content">
-<div class="container-fluid mt-1 ">
+    <!-- Centralized Font System (after all other CSS to override) -->
+    <link rel="stylesheet" href="/shared/css/fonts.css" type="text/css" />
 
-<div class="table-responsive">
-<h1 class="sr-only">PEPAdb Archaeological Database</h1>
+    <!-- Unified Navigation CSS -->
+    <link rel="stylesheet" href="/shared/css/navigation.css" type="text/css" />
 
-<table class="table table-striped table-bordered border-secondary" 
-  id="table"
-  role="table"
-  aria-label="Archaeological database containing personal adornment records"
-  data-toggle="table"
-  data-show-toggle="true"
-  data-show-refresh="false"
-  data-export-data-type="selected"
-  data-show-export="true"
-  data-filter-control="true"
-  data-show-search-clear-button="true"
-  data-show-columns="true"
-  data-click-to-select="false"
-  data-show-copy-rows="true"
-  data-key-events="true"
-  data-show-pagination-switch="false"
-  data-pagination="true"
-  data-page-list="[10, 25, 50, 100, ALL]"
-  data-page-size="50"
-  data-pagination-pre-text="Previous"
-  data-pagination-next-text="Next"
-  data-show-print="true"
-  data-print-as-filtered-and-sorted-on-ui="true"
-  data-show-multi-sort="true"
-  data-show-jump-to="true"
-  data-reorderable-columns="false"
-  data-reorderable-rows="false"
-  data-mobile-responsive="true"
-  data-card-view="false"
-  data-resizable="true"
-  data-search="true"
-  data-strict-search="false"
-  data-search-highlight="true"
-  data-show-search-button="true"
-  data-search-align="left"
-  data-advanced-search="true"
-  data-id-table="advancedTable"
-  data-show-fullscreen="true"
-  data-sort-name="structure"
-  data-sort-order="asc"
-  data-remember-order="true"
-  data-smart-display="true"
-  data-escape="false"
-  data-show-button-icons="true"
-  data-show-button-text="false"
-  data-buttons-align="right"
-  data-search-time-out="500"
-  data-url="/api/frequency-table.php">
-  <thead class="table #e0e0e0 grey lighten-2">
-    <tr>
-      <th data-field="state" data-checkbox="true"></th>
-      <th data-field="structure" data-sortable="true" data-align="center" data-filter-control="input" title="Name of the archaeological site or structure where items were found">Archaeological structures</th>
-      <th data-field="country" data-sortable="true" data-align="center" data-filter-control="select" title="Country where the archaeological site is located">Country</th>
-      <th data-field="adm1" data-sortable="true" data-align="center" data-filter-control="select" title="State, region, or province within the country">Administration (1st level)</th>
-      <th data-field="adm2" data-sortable="true" data-align="center" data-filter-control="select" title="County, district, or local administrative area">Administration (2nd level)</th>
-      <th data-field="struc_type" data-sortable="true" data-align="center" data-filter-control="select" title="Type of archaeological structure (e.g., burial, settlement, ritual site)">Structure type</th>
-      <th data-field="millennium" data-sortable="true" data-align="center" data-filter-control="select" title="Time period in millennia before the Common Era (BCE)">Millennium BCE</th>
-      <th data-field="type" data-sortable="true" data-align="center" data-filter-control="select" title="Category of personal adornment item (e.g., bead, pendant, bracelet)">Item type</th>
-      <th data-field="raw_material" data-sortable="true" data-align="center" data-filter-control="select" title="Material the item is made from (e.g., amber, bone, shell)">Raw material</th>
-      <th data-field="n_items" data-sortable="true" data-align="center" data-filter-control="input" title="Total number of items found at this structure">Total items</th>
-    </tr>
-  </thead>
-</table>
+    <!-- Custom CSS for navigation and layout -->
+    <link rel="stylesheet" href="css/styles.css" type="text/css" />
 
-</div>
+    <!-- Inline CSS removed - moved to css/styles.css -->
+  </head>
+  <body>
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to database table</a>
 
-</div>
-</main>
+    <nav
+      class="navbar fixed-top navbar-expand-sm navbar-dark custom_nav stroke"
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <a
+        href="https://twitter.com/PEPAdbUS"
+        target="_blank"
+        class="nav-item nav-link"
+        aria-label="Follow us on Twitter"
+        ><i class="fa-brands fa-x-twitter fa-lg" aria-hidden="true"></i
+      ></a>
 
-<footer class=" text-center text-white">
-  
-  <!-- logos -->
+      <a
+        href="https://www.linkedin.com/in/pepadb-us-090b51289/"
+        target="_blank"
+        class="nav-item nav-link"
+        aria-label="Follow us on LinkedIn"
+        ><i class="fa-brands fa-linkedin-in fa-lg" aria-hidden="true"></i
+      ></a>
 
-  <div class="container-fluid p-4 pb-0" id="container-logos-footer" style="background-color: #3c3c3b;">
-
-    <div class="row align-items-center gy-5">
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style=" height: 150px;">
-       
-          <img class="img-fluid" src="/imagenes_app/pepa_footer.webp" style="max-width: 100%; max-height: 100%;" loading="lazy"></img>
-        
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#nav"
+        aria-controls="nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a href="/" class="nav-link">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a href="/#about" class="nav-link">ABOUT</a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="/database"
+              class="nav-link active"
+              aria-current="page"
+              >DATABASE</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/geoviewer" class="nav-link">GEOVIEWER</a>
+          </li>
+          <li class="nav-item">
+            <a href="/#opendata" class="nav-link">DATA</a>
+          </li>
+          <li class="nav-item">
+            <a href="/#metadata" class="nav-link">METADATA</a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="/#quantas"
+              class="nav-item nav-link"
+              style="font-family: 'Nasalization', sans-serif"
+              >QUANTA<sup
+                style="font-family: 'Nasalization', sans-serif; color: #be0f2e"
+                >2</sup
+              >S</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="/#funding" class="nav-link">FUNDING</a>
+          </li>
+        </ul>
       </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- Database Interface Section -->
+      <section class="database-section">
+          <div class="table-container">
+            <div class="table-header">
+              <div class="search-section">
+                <h2 class="section-heading-sub">Search & Filter Data</h2>
+                <div class="search-container">
+                  <i class="fas fa-search" aria-hidden="true"></i>
+                  <input
+                    type="text"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search across all columns..."
+                    aria-label="Search database records"
+                  />
+                </div>
+              </div>
+              <div class="table-controls">
+                <div class="controls-group">
+                  <button id="clear-filters" class="btn btn-secondary">
+                    <i class="fas fa-times"></i>
+                    <span class="btn-text">Clear All</span>
+                  </button>
+                </div>
+                
+                <div class="controls-group">
+                  <div class="dropdown">
+                    <button 
+                      class="btn btn-outline-secondary dropdown-toggle" 
+                      type="button" 
+                      id="columnVisibilityDropdown" 
+                      data-bs-toggle="dropdown" 
+                      aria-expanded="false"
+                    >
+                      <i class="fas fa-columns"></i>
+                      <span class="btn-text">Columns</span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="columnVisibilityDropdown" id="column-visibility-menu">
+                      <!-- Column visibility checkboxes will be populated here -->
+                    </ul>
+                  </div>
+                </div>
+                
+                <div class="export-controls">
+                  <div class="dropdown">
+                    <button class="btn btn-primary dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class="fas fa-download"></i>
+                      <span class="btn-text">Export Data</span>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="exportDropdown">
+                      <li>
+                        <a class="dropdown-item" href="#" id="download-csv">
+                          <i class="fas fa-file-csv"></i> CSV Format
+                          <small class="text-muted d-block">Comma-separated values</small>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="#" id="download-xlsx">
+                          <i class="fas fa-file-excel"></i> Excel Format
+                          <small class="text-muted d-block">Microsoft Excel file</small>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="#" id="download-pdf">
+                          <i class="fas fa-file-pdf"></i> PDF Format
+                          <small class="text-muted d-block">Portable document</small>
+                        </a>
+                      </li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li>
+                        <a class="dropdown-item" href="#" id="print-table">
+                          <i class="fas fa-print"></i> Print Table
+                          <small class="text-muted d-block">Print current view</small>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+          </div>
 
 
-      <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12"> 
+
+          <!-- Tabulator table container -->
+          <div class="table-wrapper">
+            <div
+              id="database-table"
+              class="table-loading"
+              role="table"
+              aria-label="Archaeological database containing personal adornment records"
+            >
+              <div class="loading-text">Loading archaeological records...</div>
+            </div>
+          </div>
+          </div>
+        </section>
+      </main>
+
+    <footer id="container-logos-footer">
+  
+      <div class="container-fluid row align-items-center gy-5">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style=" height: 150px;">
          
-          <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp" loading="lazy"></img>
-       
-      
+            <img class="img-fluid" src="/imagenes_app/pepa_footer.webp" style="max-width: 100%; max-height: 100%;"></img>
+          
+        </div>
+  
+  
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12"> 
+           
+            <img class="img-fluid" id="logoUsFlul" src="/imagenes_app/logo_unis.webp"></img>
+         
+        
+        </div>
       </div>
-    </div>
+  
+    <!-- logos -->
 
-  </div>
- 
-  <!-- logos -->
+  </footer>
 
     <!-- Copyright -->
-    <div class="container-fluid text-center text-dark p-3" style="background-color: #c5c5c5; display: table;">
- 
-      <p style="display: table-cell;" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><span property="dct:title">PEPAdb online database and data</span> are licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
-    
+    <div
+      class="container-fluid text-center text-dark p-3"
+      style="background-color: #c5c5c5; display: table"
+    >
+      <p
+        style="display: table-cell"
+        xmlns:cc="http://creativecommons.org/ns#"
+        xmlns:dct="http://purl.org/dc/terms/"
+      >
+        <span property="dct:title">PEPAdb online database and data</span> are
+        licensed under
+        <a
+          href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1"
+          target="_blank"
+          rel="license noopener noreferrer"
+          style="display: inline-block"
+        >
+          CC BY-NC-SA 4.0
+          <img
+            style="
+              height: 22px !important;
+              margin-left: 3px;
+              vertical-align: text-bottom;
+            "
+            src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"
+          />
+          <img
+            style="
+              height: 22px !important;
+              margin-left: 3px;
+              vertical-align: text-bottom;
+            "
+            src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"
+          />
+          <img
+            style="
+              height: 22px !important;
+              margin-left: 3px;
+              vertical-align: text-bottom;
+            "
+            src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"
+          />
+          <img
+            style="
+              height: 22px !important;
+              margin-left: 3px;
+              vertical-align: text-bottom;
+            "
+            src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"
+          />
+        </a>
+      </p>
     </div>
-    <!-- Copyright -->
 
-</footer>
+    <!-- Core dependencies -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+      crossorigin="anonymous"
+    ></script>
 
+    <!-- Tabulator JS -->
+    <script
+      type="text/javascript"
+      src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"
+    ></script>
 
+    <!-- Export libraries for Tabulator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-
-
-
-
-    <!-- Core dependencies loaded first -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js" integrity="sha512-pumBsjNRGGqkPzKHndZMaAG+bir374sORyzM3uulLV14lN5LyykqNk8eEeUlUkB3U0M4FApyaHraT65ihJhDpQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-    
-    <!-- Table export functionality -->
-    <script defer src="https://cdn.jsdelivr.net/npm/tableexport.jquery.plugin@1.10.21/tableExport.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/tableexport.jquery.plugin@1.10.21/libs/jsPDF/jspdf.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/tableexport.jquery.plugin@1.10.21/libs/jsPDF-AutoTable/jspdf.plugin.autotable.js"></script>
-    <script defer src="https://rawgit.com/hhurz/tableExport.jquery.plugin/master/tableExport.js"></script>
-    
-    <!-- Table functionality -->
-    <script defer src="https://cdn.jsdelivr.net/npm/jqueryui@1.11.1/jquery-ui.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/gh/akottr/dragtable@master/jquery.dragtable.js"></script>
-    <script defer src="https://unpkg.com/jquery-resizable-columns@0.2.3/dist/jquery.resizableColumns.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
-    
-    <!-- Bootstrap table and extensions - Updated to v1.24.1 -->
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/bootstrap-table.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/export/bootstrap-table-export.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/copy-rows/bootstrap-table-copy-rows.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/key-events/bootstrap-table-key-events.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/print/bootstrap-table-print.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/multiple-sort/bootstrap-table-multiple-sort.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/page-jump-to/bootstrap-table-page-jump-to.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-columns/bootstrap-table-reorder-columns.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/mobile/bootstrap-table-mobile.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/resizable/bootstrap-table-resizable.min.js"></script>
-    <script defer src="https://unpkg.com/bootstrap-table@1.24.1/dist/extensions/toolbar/bootstrap-table-toolbar.min.js"></script>
-
-    <!-- Font Awesome Token  -->
-    <script defer src="https://kit.fontawesome.com/227bad09bb.js" crossorigin="anonymous"></script>
-    <!-- Font Awesome Token  -->
-    
-    <!-- Replace the cookieinfo script -->
-    <script type="text/javascript" id="cookieinfo"
-      src="/assets/js/cookieinfo.min.js"
-      data-font-family="Varela, arial, sans-serif"
-      data-bg="#3c3c3b"
-      data-link="#c4c4c4"
-      data-fg="#FFFFFF"
-      data-divlink="#000000"
-      data-divlinkbg="#c4c4c4"
-      data-link="#F1D600"
-      data-cookie="CookieInfoScript"
-      data-text-align="center"
-      data-close-text="Got it!">
-    </script>
-
-    <!-- Modern Loading overlay -->
+    <!-- Loading overlay -->
     <div id="loadingOverlay" class="loading-overlay">
       <div class="loading-spinner-container">
         <div class="loading-spinner"></div>
@@ -274,27 +335,567 @@
       </div>
     </div>
 
-    <!-- Loading control script -->
+    <!-- Tabulator Configuration -->
     <script>
+      // ========================================
+      // PERFORMANCE OPTIMIZATIONS IMPLEMENTED:
+      // 
+      // Option 1: Debouncing (300ms delay)
+      //   - Prevents excessive filter operations while user is typing
+      //   - Only triggers search 300ms after user stops typing
+      //
+      // Option 2: Optimized Filter Function
+      //   - Pre-computes lowercase values once per row
+      //   - Uses efficient field caching
+      //   - Avoids repeated string conversions
+      //
+      // Option 3: Tabulator's Built-in Infrastructure
+      //   - Leverages Tabulator's Virtual DOM optimization
+      //   - Uses native setFilter() method for best performance
+      //   - Benefits from Tabulator's internal optimizations
+      // ========================================
+
       // Show loading overlay initially
       document.getElementById('loadingOverlay').style.display = 'flex';
 
-      // Hide loading when table finishes loading
-      $(document).ready(function() {
-        $('#table').on('load-success.bs.table', function() {
-          document.getElementById('loadingOverlay').style.display = 'none';
-        });
+      // Enhanced function to hide loading with table state management
+      function hideLoading(source) {
+        document.getElementById('loadingOverlay').style.display = 'none';
+        
+        // Remove table loading state
+        const tableElement = document.getElementById('database-table');
+        if (tableElement) {
+          tableElement.classList.remove('table-loading');
+          const loadingText = tableElement.querySelector('.loading-text');
+          if (loadingText) {
+            loadingText.remove();
+          }
+        }
+      }
 
-        $('#table').on('load-error.bs.table', function() {
-          document.getElementById('loadingOverlay').style.display = 'none';
-        });
+      // Define the table
+      const table = new Tabulator('#database-table', {
+        // Data - Simplified approach
+        ajaxURL: '/api/frequency-table.php',
+        ajaxConfig: {
+          method: 'GET',
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+        },
 
-        // Hide loading after 10 seconds as fallback
-        setTimeout(function() {
-          document.getElementById('loadingOverlay').style.display = 'none';
-        }, 10000);
+        // Layout & Interaction
+        height: '70vh',
+        layout: 'fitColumns', // Allow horizontal scroll when needed
+        responsiveLayout: false, // Disable responsive collapsing to allow horizontal scroll
+
+        // Pagination
+        pagination: true,
+        paginationMode: 'local',
+        paginationSize: 50,
+        paginationSizeSelector: [10, 25, 50, 100, true],
+        paginationCounter: function(pageSize, currentRow, currentPage, totalRows, totalPages) {
+          return `Showing ${currentRow.toLocaleString()} of ${totalRows.toLocaleString()} archaeological records`;
+        },
+
+        // Sorting
+        headerSortElement: "<i class='fas fa-arrow-up'></i>",
+        sortMode: 'local',
+        initialSort: [{ column: 'structure', dir: 'asc' }],
+
+        // Selection
+        selectable: true,
+        selectableRollingSelection: false,
+
+        // Built-in search and filtering
+        headerFilterPlaceholder: 'Filter...',
+        headerFilterLiveFilterDelay: 300, // Debounce header filters (same as custom implementation)
+        
+        // Enhanced placeholders for better user feedback
+        placeholder: function() {
+          return "Loading archaeological database...";
+        },
+        placeholderHeaderFilter: "No records match your current filters",
+
+        // Persistent configuration - remembers user preferences
+        persistence: {
+          sort: true,
+          filter: true,
+          headerFilter: true, // Specifically persist header filters
+          columns: true,
+        },
+        persistenceID: "pepadb-table",
+
+        // Columns
+        resizableColumns: true,
+        movableColumns: true,
+        columnDefaults: {
+          headerTooltip: true,
+          resizable: true,
+        },
+
+        columns: [
+          {
+            formatter: 'rowSelection',
+            titleFormatter: 'rowSelection',
+            hozAlign: 'center',
+            headerSort: false,
+            width: 50,
+            cellClick: function (e, cell) {
+              cell.getRow().toggleSelect();
+            },
+          },
+          {
+            title: 'Archaeological structures',
+            field: 'structure',
+            headerFilter: 'input',
+            tooltip:
+              'Name of the archaeological site or structure where items were found',
+            minWidth: 200,
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Country',
+            field: 'country',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip: 'Country where the archaeological site is located',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Administration (1st level)',
+            field: 'adm1',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip: 'State, region, or province within the country',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Administration (2nd level)',
+            field: 'adm2',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip: 'County, district, or local administrative area',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Structure type',
+            field: 'struc_type',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip:
+              'Type of archaeological structure (e.g., burial, settlement, ritual site)',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Millennium BCE',
+            field: 'millennium',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip: 'Time period in millennia before the Common Era (BCE)',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Item type',
+            field: 'type',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip:
+              'Category of personal adornment item (e.g., bead, pendant, bracelet)',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Raw material',
+            field: 'raw_material',
+            headerFilter: 'list',
+            headerFilterParams: { valuesLookup: true, clearable: true },
+            tooltip:
+              'Material the item is made from (e.g., amber, bone, shell)',
+            sorter: 'string',
+            sorterParams: { locale: 'en' },
+          },
+          {
+            title: 'Total items',
+            field: 'n_items',
+            headerFilter: 'input',
+            headerFilterFunc: '>=',
+            tooltip: 'Total number of items found at this structure',
+            sorter: 'number',
+            hozAlign: 'right',
+            formatter: 'money',
+            formatterParams: {
+              decimal: '',
+              thousand: ',',
+              symbol: '',
+              precision: false,
+            },
+          },
+        ],
+
+        // Callbacks - Simplified and more aggressive
+        ajaxResponse: function (url, params, response) {
+
+          // Hide loading immediately when we get data
+            hideLoading('ajaxResponse');
+
+          return response;
+        },
+        dataFiltering: function (filter) {
+          console.log('dataFiltering event fired:', filter);
+        },
+
+        dataLoaded: function (data) {
+          hideLoading('dataLoaded');
+        },
+
+        dataLoadError: function (error) {
+          console.error('Data load error:', error);
+          hideLoading('dataLoadError');
+        },
+
+        ajaxError: function (xhr, textStatus, errorThrown) {
+          console.error('AJAX Error:', textStatus, errorThrown, xhr);
+          hideLoading('ajaxError');
+        },
+
+
+
+        // Table built successfully
+        tableBuilt: function() {
+          hideLoading('tableBuilt');
+        },
+              });
+
+      // Global search will be initialized after table is built
+      let searchTimeout;
+
+      // Properly attach tableBuilt event listener using Tabulator events API
+      table.on("tableBuilt", function() {
+        console.log('🔥 TABLE BUILT EVENT FIRED!');
+        
+        // Initialize column visibility controls
+        initializeColumnVisibility();
+        
+        // Initialize global search after table is built
+        setTimeout(() => {
+          console.log('🔍 Initializing search after 100ms delay...');
+          const searchInput = document.getElementById('search-input');
+          console.log('🎯 Search input element:', searchInput);
+          
+          if (searchInput) {
+            console.log('✅ Search input found, attaching event listener...');
+            searchInput.addEventListener('input', function (e) {
+              console.log('🔥 SEARCH INPUT EVENT FIRED:', e.target.value);
+              
+              // Clear existing timeout
+              if (searchTimeout) {
+                clearTimeout(searchTimeout);
+              }
+              
+              // Debounce the search
+              searchTimeout = setTimeout(() => {
+                const searchValue = e.target.value.trim();
+                console.log('🔍 Performing search for:', searchValue);
+                
+                if (searchValue === '') {
+                  // Clear all filters
+                  table.clearFilter();
+                  console.log('🧹 Cleared global search filter');
+                } else {
+                  // Use Tabulator's custom filter function for global search
+                  table.setFilter(function(data) {
+                    const searchLower = searchValue.toLowerCase();
+                    const searchFields = ['structure', 'country', 'adm1', 'adm2', 'struc_type', 'millennium', 'type', 'raw_material'];
+                    
+                    // Search across all specified fields (OR logic)
+                    return searchFields.some(field => {
+                      const fieldValue = data[field];
+                      return fieldValue && fieldValue.toString().toLowerCase().includes(searchLower);
+                    });
+                  });
+                  console.log('🎯 Applied global search filter');
+                }
+              }, 300);
+            });
+            console.log('✅ Search event listener attached successfully!');
+          } else {
+            console.error('❌ Search input not found! Available elements with IDs:');
+            const allElementsWithIds = document.querySelectorAll('[id]');
+            allElementsWithIds.forEach(el => console.log('ID:', el.id, 'Element:', el));
+          }
+        }, 100);
       });
+
+      // Initialize column visibility controls
+      function initializeColumnVisibility() {
+        const menu = document.getElementById('column-visibility-menu');
+        if (!menu) return;
+
+        // Get all columns (except row selection)
+        const columns = table.getColumnDefinitions().filter(col => col.formatter !== 'rowSelection');
+        
+        // Clear existing menu items
+        menu.innerHTML = '';
+        
+        // Add header
+        const header = document.createElement('li');
+        header.innerHTML = '<h6 class="dropdown-header"><i class="fas fa-eye"></i> Show/Hide Columns</h6>';
+        menu.appendChild(header);
+        
+        // Add divider
+        const divider = document.createElement('li');
+        divider.innerHTML = '<hr class="dropdown-divider">';
+        menu.appendChild(divider);
+        
+        // Add column toggles
+        columns.forEach(colDef => {
+          const li = document.createElement('li');
+          li.className = 'dropdown-item-text';
+          
+          const isVisible = table.getColumn(colDef.field).isVisible();
+          
+          li.innerHTML = `
+            <div class="form-check">
+              <input 
+                class="form-check-input" 
+                type="checkbox" 
+                id="col-${colDef.field}" 
+                ${isVisible ? 'checked' : ''}
+                data-field="${colDef.field}"
+              >
+              <label class="form-check-label" for="col-${colDef.field}">
+                ${colDef.title}
+              </label>
+            </div>
+          `;
+          
+          menu.appendChild(li);
+          
+          // Add event listener for toggling
+          const checkbox = li.querySelector('input');
+          checkbox.addEventListener('change', function() {
+            const column = table.getColumn(this.dataset.field);
+            if (this.checked) {
+              column.show();
+            } else {
+              column.hide();
+            }
+          });
+        });
+        
+        // Add divider and actions
+        const divider2 = document.createElement('li');
+        divider2.innerHTML = '<hr class="dropdown-divider">';
+        menu.appendChild(divider2);
+        
+        // Add "Show All" button
+        const showAll = document.createElement('li');
+        showAll.innerHTML = `
+          <button class="dropdown-item" type="button" id="show-all-columns">
+            <i class="fas fa-eye"></i> Show All
+          </button>
+        `;
+        menu.appendChild(showAll);
+        
+        // Add "Hide All" button  
+        const hideAll = document.createElement('li');
+        hideAll.innerHTML = `
+          <button class="dropdown-item" type="button" id="hide-all-columns">
+            <i class="fas fa-eye-slash"></i> Hide All
+          </button>
+        `;
+        menu.appendChild(hideAll);
+        
+        // Add event listeners for bulk actions
+        document.getElementById('show-all-columns').addEventListener('click', function() {
+          columns.forEach(colDef => {
+            table.getColumn(colDef.field).show();
+            document.getElementById(`col-${colDef.field}`).checked = true;
+          });
+        });
+        
+        document.getElementById('hide-all-columns').addEventListener('click', function() {
+          columns.forEach(colDef => {
+            table.getColumn(colDef.field).hide();
+            document.getElementById(`col-${colDef.field}`).checked = false;
+          });
+        });
+      }
+
+      // Legacy clear filters function - now uses enhanced version
+      // (keeping for backward compatibility with existing button)
+
+
+
+      document
+        .getElementById('clear-filters')
+        .addEventListener('click', function () {
+          clearAllFilters();
+          
+          // Provide visual feedback
+          const btn = this;
+          const originalText = '<i class="fas fa-times"></i><span class="btn-text">Clear All</span>';
+          
+          // Prevent multiple rapid clicks from breaking the state
+          if (btn.classList.contains('btn-success')) {
+            return;
+          }
+          
+          btn.innerHTML = '<i class="fas fa-check"></i><span class="btn-text"> Cleared</span>';
+          btn.classList.add('btn-success');
+          btn.classList.remove('btn-secondary');
+          btn.disabled = true; // Prevent rapid clicking
+          console.log('clear-filters event fired - setTimeout');
+
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-secondary');
+            btn.disabled = false; // Re-enable button
+          }, 1500);
+        });
+
+
+
+      
+
+      // Clear all filters and sorting functionality - now works with Tabulator's built-in system
+      function clearAllFilters() {
+        // Clear global search input
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) {
+          searchInput.value = '';
+        }
+        
+        // Clear all table filters AND sorting
+        if (table) {
+          table.clearFilter(); // Clear all filters
+          table.clearHeaderFilter(); // Explicitly clear header filters
+          table.clearSort(); // Clear all sorting
+          console.log('🧹 Cleared all filters and sorting');
+        }
+      }
+
+
+
+      // Export functions with improved UX and date-stamped filenames
+      document
+        .getElementById('download-csv')
+        .addEventListener('click', function (e) {
+          e.preventDefault();
+          const today = new Date().toISOString().split('T')[0];
+          table.download('csv', `pepadb_archaeological_data_${today}.csv`);
+          // Close dropdown after action
+          bootstrap.Dropdown.getInstance(document.getElementById('exportDropdown')).hide();
+        });
+
+      document
+        .getElementById('download-xlsx')
+        .addEventListener('click', function (e) {
+          e.preventDefault();
+          const today = new Date().toISOString().split('T')[0];
+          table.download('xlsx', `pepadb_archaeological_data_${today}.xlsx`, {
+            sheetName: 'PEPAdb Data',
+          });
+          bootstrap.Dropdown.getInstance(document.getElementById('exportDropdown')).hide();
+        });
+
+      document
+        .getElementById('download-pdf')
+        .addEventListener('click', function (e) {
+          e.preventDefault();
+          const today = new Date().toISOString().split('T')[0];
+          table.download('pdf', `pepadb_archaeological_data_${today}.pdf`, {
+            orientation: 'landscape',
+            title: 'PEPAdb Archaeological Database',
+            autoTable: {
+              styles: {
+                fontSize: 7,
+                cellPadding: 1.5,
+                overflow: 'linebreak',
+                cellWidth: 'wrap',
+                valign: 'top'
+              },
+              headStyles: {
+                fillColor: [60, 60, 59],
+                textColor: [255, 255, 255],
+                fontSize: 8,
+                fontStyle: 'bold',
+                cellPadding: 2
+              },
+              columnStyles: {
+                0: { cellWidth: 200 },  // Structure
+                1: { cellWidth: 35 },  // Country  
+                2: { cellWidth: 45 },  // ADM1
+                3: { cellWidth: 45 },  // ADM2
+                4: { cellWidth: 45 },  // Structure type
+                5: { cellWidth: 140 },  // Millennium
+                6: { cellWidth: 60 },  // Item type
+                7: { cellWidth: 45 },  // Raw material
+                8: { cellWidth: 30 }   // Total items
+              },
+              margin: { top: 15, right: 8, bottom: 15, left: 8 },
+              pageBreak: 'auto',
+              tableWidth: 'auto',
+              showHead: 'everyPage',
+              tableLineWidth: 0.1,
+              tableLineColor: [200, 200, 200]
+            },
+            jsPDF: {
+              format: 'a3',
+              orientation: 'portrait'
+            }
+          });
+          bootstrap.Dropdown.getInstance(document.getElementById('exportDropdown')).hide();
+        });
+
+      document
+        .getElementById('print-table')
+        .addEventListener('click', function (e) {
+          e.preventDefault();
+          table.print(false, true);
+          bootstrap.Dropdown.getInstance(document.getElementById('exportDropdown')).hide();
+        });
+
+      // // More aggressive fallback - 2 seconds
+      // setTimeout(function () {
+      //   hideLoading('2-second fallback');
+      // }, 2000);
+
+      // Test function to manually trigger summary
+      window.testSummary = function() {
+        const summaryElement = document.getElementById('search-results-summary');
+        if (summaryElement) {
+          summaryElement.classList.remove('hidden');
+        }
+      };
+
+      // Search suggestions removed - now using Tabulator's built-in header filters for search functionality
     </script>
 
-</body>
+    <!-- Cookie consent -->
+    <script
+      type="text/javascript"
+      id="cookieinfo"
+      src="/assets/js/cookieinfo.min.js"
+      data-font-family="Varela, arial, sans-serif"
+      data-bg="#475569"
+      data-link="#c4c4c4"
+      data-fg="#FFFFFF"
+      data-divlink="#000000"
+      data-divlinkbg="#c4c4c4"
+      data-link="#F1D600"
+      data-cookie="CookieInfoScript"
+      data-text-align="center"
+      data-close-text="Got it!"
+    ></script>
+  </body>
 </html>

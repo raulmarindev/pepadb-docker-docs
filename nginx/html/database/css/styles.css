@@ -17,8 +17,7 @@ body {
    ========================================================================== */
 
 .database-section {
-  margin-top: 2rem;
-  padding: 2rem 0;
+  margin-top: 3.5rem;
 }
 
 /* Enhanced mobile spacing for fixed navbar */
@@ -207,17 +206,22 @@ body {
   color: white !important;
 }
 
+.btn.btn-success:disabled {
+  background-color: var(--color-success) !important;
+  border-color: var(--color-success) !important;
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    DATABASE-SPECIFIC LAYOUT STYLES (Extracted from inline styles)
    ========================================================================== */
 
 .table-container {
   background: var(--bg-primary);
-  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   margin: 0;
-  padding: 2rem;
-  border: 1px solid var(--border-light);
+  padding: 3rem 2rem;
 }
 
 .table-header {
@@ -237,6 +241,110 @@ body {
 .controls-group {
   display: flex;
   gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Enhanced column visibility dropdown */
+#columnVisibilityDropdown {
+  border: 1px solid var(--border-medium);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+#columnVisibilityDropdown:hover {
+  background: var(--bg-secondary);
+  border-color: var(--color-primary);
+}
+
+#column-visibility-menu {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  min-width: 300px;
+  width: auto;
+}
+
+#column-visibility-menu .dropdown-header {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#column-visibility-menu .dropdown-item {
+  padding: 0.5rem 1rem;
+  color: var(--text-primary);
+  transition: all var(--transition-base);
+  border: none;
+  background: transparent;
+}
+
+#column-visibility-menu .dropdown-item:hover {
+  background: var(--bg-secondary);
+  color: var(--color-primary);
+}
+
+#column-visibility-menu .dropdown-item i {
+  width: 1.2rem;
+  margin-right: 0.5rem;
+  color: var(--color-primary);
+}
+
+#column-visibility-menu .dropdown-item:hover i {
+  color: var(--color-primary);
+}
+
+/* Form check styling within column visibility menu */
+#column-visibility-menu .form-check {
+  padding: 0.5rem 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#column-visibility-menu .form-check-input {
+  margin: 0;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+#column-visibility-menu .form-check-label {
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+  line-height: 1.2;
+}
+
+#column-visibility-menu .dropdown-item-text {
+  padding: 0.75rem 1rem;
+  margin: 0;
+  background: transparent;
+  display: block;
+  width: 100%;
+}
+
+#column-visibility-menu .dropdown-item-text:hover {
+  background-color: var(--bg-secondary);
+}
+
+#column-visibility-menu .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+#column-visibility-menu .form-check-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--color-primary-rgb), 0.25);
 }
 
 .export-controls .dropdown-menu {
@@ -333,7 +441,28 @@ body {
     min-width: 200px;
   }
 
+  #column-visibility-menu {
+    min-width: 250px;
+    font-size: 0.85rem;
+  }
+
+  #column-visibility-menu .form-check-label {
+    font-size: 0.85rem;
+  }
+
   .btn-text {
+    display: none;
+  }
+
+  /* Ensure all control buttons behave consistently */
+  .table-controls .btn {
+    min-width: 44px;
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  /* Columns button should also hide text on mobile */
+  #columnVisibilityDropdown .btn-text {
     display: none;
   }
 
@@ -372,13 +501,17 @@ body {
     border-right: none;
   }
 
-  .controls-group,
+  .controls-group {
+    flex: 0 0 auto;
+  }
+
   .export-controls {
-    width: 100%;
+    flex: 0 0 auto;
   }
 
   .export-controls .dropdown button {
-    width: 100%;
+    min-width: 44px;
+    width: auto;
     justify-content: center;
   }
 }
@@ -386,6 +519,159 @@ body {
 /* Tabulator table container */
 #database-table {
   margin-top: 1rem;
+}
+
+/* ==========================================================================
+   PRIORITY 1: ENHANCED TABULATOR STYLING
+   ========================================================================== */
+
+/* Enhanced header menu styling */
+.tabulator .tabulator-header .tabulator-col .tabulator-header-menu-button {
+  opacity: 0.6;
+  transition: opacity var(--transition-base);
+}
+
+.tabulator .tabulator-header .tabulator-col:hover .tabulator-header-menu-button {
+  opacity: 1;
+}
+
+/* Column resize guide */
+.tabulator .tabulator-col-resize-guide {
+  background: var(--color-primary);
+  opacity: 0.8;
+}
+
+/* Enhanced header filters */
+.tabulator .tabulator-header-filter input {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.375rem 0.75rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-base);
+}
+
+.tabulator .tabulator-header-filter input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.1);
+  outline: none;
+}
+
+.tabulator .tabulator-header-filter select {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.375rem 0.75rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-base);
+}
+
+.tabulator .tabulator-header-filter select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.1);
+  outline: none;
+}
+
+/* Enhanced row selection styling */
+.tabulator .tabulator-row.tabulator-selected {
+  background: rgba(var(--color-primary-rgb), 0.1);
+  border-left: 3px solid var(--color-primary);
+}
+
+.tabulator .tabulator-row.tabulator-selected:hover {
+  background: rgba(var(--color-primary-rgb), 0.15);
+}
+
+/* Better row hover effects */
+.tabulator .tabulator-row:hover {
+  background: var(--bg-secondary);
+  transition: background-color var(--transition-base);
+}
+
+/* Frozen column styling */
+.tabulator .tabulator-col.tabulator-frozen {
+  background: rgba(var(--bg-secondary), 0.8);
+  backdrop-filter: blur(8px);
+  border-right: 2px solid var(--border-medium);
+}
+
+.tabulator .tabulator-col.tabulator-frozen.tabulator-frozen-left {
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced pagination styling */
+.tabulator .tabulator-footer .tabulator-paginator {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  padding: 1rem;
+}
+
+.tabulator .tabulator-footer .tabulator-page {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  margin: 0 0.125rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.tabulator .tabulator-footer .tabulator-page:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.tabulator .tabulator-footer .tabulator-page.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Enhanced sort arrows */
+.tabulator .tabulator-header .tabulator-col .tabulator-arrow {
+  border-color: var(--color-primary);
+}
+
+/* Responsive table enhancements */
+.tabulator .tabulator-responsive-collapse {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  padding: 0.75rem;
+}
+
+.tabulator .tabulator-responsive-collapse-toggle {
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.tabulator .tabulator-responsive-collapse-toggle:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.05);
+}
+
+/* Number formatting improvements */
+.tabulator .tabulator-cell[data-type="number"] {
+  text-align: right;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Loading state for individual cells */
+.tabulator .tabulator-cell.tabulator-loading {
+  background: linear-gradient(90deg, transparent, rgba(var(--color-primary-rgb), 0.1), transparent);
+  background-size: 200% 100%;
+  animation: cellShimmer 1.5s infinite;
+}
+
+@keyframes cellShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 /* Loading overlay styles */
@@ -880,12 +1166,14 @@ select:focus,
   background: var(--bg-primary);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-base);
-  padding: 0.875rem 1.25rem;
+  padding: 1rem 1.25rem;
   transition: all var(--transition-base);
   opacity: 1;
   visibility: visible;
-  max-height: 80px;
+  max-height: 120px;
   overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .search-results-summary.hidden {
@@ -898,14 +1186,20 @@ select:focus,
 }
 
 .search-results-summary.active {
-  background: rgba(var(--color-primary-rgb, 71, 85, 105), 0.02);
+  background: rgba(var(--color-primary-rgb, 71, 85, 105), 0.03);
   border-color: var(--color-primary);
-  border-left-width: 3px;
+  border-left-width: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.summary-header {
+  margin-bottom: 0.75rem;
 }
 
 .results-info {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
   flex: 1;
 }
@@ -920,38 +1214,108 @@ select:focus,
 .results-count .highlight {
   color: var(--text-primary);
   font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.clear-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--color-error);
+  color: var(--color-white);
+  border: none;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.clear-all-btn:hover {
+  background: var(--color-error-dark, #dc2626);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+.clear-all-btn:focus {
+  outline: 2px solid var(--color-error);
+  outline-offset: 2px;
+}
+
+.clear-all-btn i {
+  font-size: 0.7rem;
 }
 
 .active-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: 0.5rem;
   align-items: center;
+  min-height: 1.5rem;
 }
 
 .filter-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.375rem;
   background: var(--color-gray-100);
   color: var(--text-secondary);
-  padding: 0.25rem 0.625rem;
-  border-radius: var(--radius-sm);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-base);
   font-size: 0.75rem;
   font-weight: 400;
   border: 1px solid var(--color-gray-200);
   cursor: default;
+  position: relative;
+  max-width: 200px;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.filter-tag:hover {
+  background: var(--color-gray-200);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .filter-tag .filter-label {
   color: var(--text-tertiary);
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
 }
 
 .filter-tag .filter-value {
   color: var(--text-primary);
   font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.filter-tag .remove-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-error);
+  color: var(--color-white);
+  font-size: 0.6rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  margin-left: 0.25rem;
+  flex-shrink: 0;
+}
+
+.filter-tag .remove-filter:hover {
+  background: var(--color-error-dark, #dc2626);
+  transform: scale(1.1);
 }
 
 
@@ -959,6 +1323,125 @@ select:focus,
 /* Mobile responsive adjustments */
 @media (max-width: 768px) {
   .search-results-summary {
-    display: none !important;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    max-height: 100px;
+  }
+
+  .summary-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .results-info {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .results-count {
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .clear-all-btn {
+    align-self: center;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .active-filters {
+    gap: 0.375rem;
+    justify-content: center;
+  }
+
+  .filter-tag {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.7rem;
+    max-width: 150px;
+  }
+
+  .filter-tag .filter-value {
+    max-width: 80px;
+  }
+
+  .filter-tag .remove-filter {
+    width: 12px;
+    height: 12px;
+    font-size: 0.55rem;
+  }
+}
+
+/* ==========================================================================
+   ENHANCED PAGINATION FOOTER
+   ========================================================================== */
+
+.pagination-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.pagination-info.filtered {
+  background: linear-gradient(135deg, var(--bg-accent) 0%, var(--bg-primary) 100%);
+  border-color: var(--color-primary);
+  color: var(--text-primary);
+}
+
+.filter-results i {
+  color: var(--color-primary);
+  margin-right: 0.25rem;
+}
+
+.total-results i {
+  color: var(--text-tertiary);
+  margin-right: 0.25rem;
+}
+
+.pagination-info strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.pagination-info small {
+  opacity: 0.7;
+  font-size: 0.8rem;
+  margin-left: 0.25rem;
+}
+
+/* Tabulator pagination container styling */
+.tabulator-footer {
+  background: var(--bg-secondary) !important;
+  border-top: 1px solid var(--border-light) !important;
+  padding: 0.5rem !important;
+}
+
+.tabulator-paginator {
+  background: transparent !important;
+}
+
+/* Mobile responsive pagination info */
+@media (max-width: 768px) {
+  .pagination-info {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+    margin: 0.25rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .pagination-info small {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.25rem;
   }
 }
