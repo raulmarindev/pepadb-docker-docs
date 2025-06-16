@@ -22,6 +22,10 @@ RUN apt-get update && apt-get install -y \
 # Configure PHP-FPM to use TCP socket (more reliable in Docker)
 RUN sed -i 's|^listen = /run/php/php8.4-fpm.sock|listen = 127.0.0.1:9000|' /etc/php/8.4/fpm/pool.d/www.conf
 
+# Configure PHP-FPM to pass environment variables to PHP scripts
+RUN echo "env[POSTGRES_READER_PASSWORD] = \$POSTGRES_READER_PASSWORD" >> /etc/php/8.4/fpm/pool.d/www.conf \
+    && echo "env[POSTGRES_DB] = \$POSTGRES_DB" >> /etc/php/8.4/fpm/pool.d/www.conf
+
 # Remove default nginx config and default index
 RUN rm /etc/nginx/conf.d/default.conf \
     && rm /usr/share/nginx/html/index.html \

@@ -1,7 +1,9 @@
 #!/bin/bash
 set -e
 
-# Set Java options
+# Set Java options with fallback values
+INITIAL_MEMORY=${INITIAL_MEMORY:-1G}
+MAXIMUM_MEMORY=${MAXIMUM_MEMORY:-2G}
 export JAVA_OPTS="-Xms${INITIAL_MEMORY} -Xmx${MAXIMUM_MEMORY} -DGEOSERVER_DATA_DIR=${GEOSERVER_DATA_DIR} -Djava.awt.headless=true -XX:+UseG1GC"
 
 echo "Starting Tomcat with GeoServer..."
@@ -70,19 +72,43 @@ catalina.sh start
 
 # Wait for GeoServer to be ready
 echo "Waiting for GeoServer to be ready..."
-max_attempts=30
+max_attempts=60
 attempt=1
 
 while [ $attempt -le $max_attempts ]; do
     echo "Attempt $attempt/$max_attempts - Checking GeoServer status..."
+    
+    # Check if Tomcat process is still running
+    if ! pgrep -f "catalina" > /dev/null; then
+        echo "Tomcat process has stopped! Checking logs..."
+        if [ -f "/usr/local/tomcat/logs/catalina.out" ]; then
+            echo "=== Last 20 lines of catalina.out ==="
+            tail -20 /usr/local/tomcat/logs/catalina.out
+        fi
+        exit 1
+    fi
     
     if curl -s -f "http://localhost:8080/geoserver/web/" > /dev/null; then
         echo "GeoServer is ready!"
         break
     fi
     
+    # Show some progress every 10 attempts
+    if [ $((attempt % 10)) -eq 0 ]; then
+        echo "Still waiting... checking if Tomcat is responding on port 8080..."
+        if curl -s "http://localhost:8080/" > /dev/null; then
+            echo "Tomcat is responding, but GeoServer web interface not ready yet."
+        else
+            echo "Tomcat not responding yet on port 8080."
+        fi
+    fi
+    
     if [ $attempt -eq $max_attempts ]; then
         echo "GeoServer failed to start after $max_attempts attempts"
+        echo "=== Final Tomcat logs ==="
+        if [ -f "/usr/local/tomcat/logs/catalina.out" ]; then
+            tail -50 /usr/local/tomcat/logs/catalina.out
+        fi
         exit 1
     fi
     

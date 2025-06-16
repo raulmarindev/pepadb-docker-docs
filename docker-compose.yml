@@ -89,9 +89,12 @@ services:
     volumes:
       - ./nginx/certs:/etc/nginx/certs
     depends_on:
-      - geoserver
-      - adminer
-      - postgres
+      geoserver:
+        condition: service_healthy
+      adminer:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
     networks:
       - pepadb_net
     healthcheck:
