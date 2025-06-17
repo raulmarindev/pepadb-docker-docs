@@ -9,7 +9,7 @@ GeoServer is an open-source server for sharing geospatial data. In this project,
 ## Technical Specifications
 
 - **Version**: GeoServer 2.26.2
-- **Base Image**: docker.osgeo.org/geoserver:2.26.2
+- **Base Image**: docker.osgeo.org/geoserver:2.27.1
 - **Exposed Port**: 8080 (mapped to `GEOSERVER_PORT` from .env)
 - **Data Volume**: `geoserver_data` Docker volume
 

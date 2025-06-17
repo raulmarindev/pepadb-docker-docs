@@ -59,7 +59,7 @@ const attributeMapping = {
 
 // CSV ATTRIBUTES DOWNLOAD
 
-const BASE_URL = 'https://49.12.13.128';
+const BASE_URL = '';
 
 // Function to download CSV
 async function downloadCSV(featureId) {
