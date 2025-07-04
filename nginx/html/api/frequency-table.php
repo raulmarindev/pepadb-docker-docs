@@ -59,8 +59,7 @@ try {
             r.\"raw.material\" as raw_material,
             COUNT(r.\"raw.material\") as n_items
         FROM pepadb.full_joint fj
-        LEFT JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r.\"id_structure.x\"
-        WHERE r.id_inv IS NOT NULL
+        INNER JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r.\"id_structure.x\"
         GROUP BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r.\"raw.material\"
         ORDER BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r.\"raw.material\"
     ");
