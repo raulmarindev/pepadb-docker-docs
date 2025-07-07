@@ -49,17 +49,18 @@ try {
     $stmt = $pdo->prepare("
         SELECT 
             fj.id_structure as id,
-            fj.Structure as structure,
-            fj.Admin0 as country,
-            fj.admin1,
-            fj.admin2,
-            fj.Type as struc_type,
+            INITCAP(fj.Structure) as structure,
+            INITCAP(fj.Admin0) as country,
+            INITCAP(fj.admin1) as admin1,
+            INITCAP(fj.admin2) as admin2,
+            INITCAP(fj.Type) as struc_type,
             fj.SPD as millennium,
-            r.type,
-            r.\"raw.material\" as raw_material,
+            INITCAP(r.type) as type,
+            INITCAP(r.\"raw.material\") as raw_material,
             COUNT(r.\"raw.material\") as n_items
         FROM pepadb.full_joint fj
         INNER JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r.\"id_structure.x\"
+        WHERE fj.Structure IS NOT NULL AND fj.Structure != '' AND r.published = true
         GROUP BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r.\"raw.material\"
         ORDER BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.Type, fj.SPD, r.type, r.\"raw.material\"
     ");
