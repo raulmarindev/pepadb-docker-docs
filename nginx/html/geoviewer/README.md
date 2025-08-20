@@ -10,7 +10,7 @@ It is a free and accessible web-based tool that provides users with Late Prehist
 
 ![Alt text](http://49.12.13.128/documentation/pepadb_db2.png)
 
-It can be accessed through the following URL: http://49.12.13.128/geoviewer/map.html
+It can be accessed through the following URL: http://49.12.13.128/geoviewer
 
 # What kind of data do we share?
 
@@ -33,7 +33,7 @@ This is a cartographic viewer showing the number of inventory items grouped by r
 # FAQs (Frequently Asked Questions)
 
 - Question 1: How do I access to the database?<br>
-  Answer: Through the following URL --> http://49.12.13.128/geoviewer/map.html
+  Answer: Through the following URL --> http://49.12.13.128/geoviewer
 
 - Question 2: How often do we update the cartographic viewer?<br>
   Answer: Monthly

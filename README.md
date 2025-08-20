@@ -130,39 +130,40 @@ Copy `.env.example` to `.env` and configure the following variables:
 
 The PostgreSQL database contains the following key tables:
 
-- `structures`: Archaeological structures with spatial coordinates
-- `sites`: Archaeological sites
-- `records`: Individual archaeological records/items
-- `struc_record`: Cross-join between structures and records
-- `contingency_table`: Pivot table showing frequency of raw materials by structure
+- `full_joint`: Combined archaeological sites and structures with spatial coordinates
+- `context`: Archaeological context information (burial contexts, individuals)
+- `recsha`: Detailed individual archaeological records/items with measurements
+- `radiocarbon`: Radiocarbon and thermoluminescence dating data
+- `xrf`: X-Ray Fluorescence elemental analysis data
+- `contingency_table`: Pivot table showing frequency of raw materials by site
 - `database_table`: Frequency table for the database view
 
 ### Entity Relationship Diagram
 
 ```
-┌───────────┐       ┌───────────┐       ┌───────────┐
-│           │       │           │       │           │
-│   sites   │◄──────┤ structures│◄──────┤  records  │
-│           │       │           │       │           │
-└───────────┘       └───────────┘       └───────────┘
-                          │                   │
-                          │                   │
-                          ▼                   │
-                    ┌───────────┐            │
-                    │           │            │
-                    │struc_record│◄───────────┘
-                    │           │
-                    └───────────┘
-                          │
-                          │
-          ┌───────────────┴───────────────┐
-          │                               │
-          ▼                               ▼
-    ┌───────────┐                   ┌───────────┐
-    │           │                   │           │
-    │contingency│                   │ database  │
-    │  _table   │                   │  _table   │
-    └───────────┘                   └───────────┘
+┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+│             │       │             │       │             │
+│ full_joint  │◄──────┤   context   │◄──────┤   recsha    │
+│ (sites+     │       │             │       │ (artifacts) │
+│ structures) │       │             │       │             │
+└─────────────┘       └─────────────┘       └─────────────┘
+       │                     │                     │
+       │                     │                     │
+       ▼                     ▼                     ▼
+┌─────────────┐       ┌─────────────┐       ┌─────────────┐
+│             │       │             │       │             │
+│ radiocarbon │       │contingency_ │       │     xrf     │
+│             │       │   table     │       │             │
+│             │       │             │       │             │
+└─────────────┘       └─────────────┘       └─────────────┘
+                             │
+                             ▼
+                      ┌─────────────┐
+                      │             │
+                      │ database_   │
+                      │   table     │
+                      │             │
+                      └─────────────┘
 ```
 
 ## Development

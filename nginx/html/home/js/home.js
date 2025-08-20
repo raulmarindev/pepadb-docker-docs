@@ -41,7 +41,7 @@ $(document).ready(function () {
 });
 
 
-//Arrow back to top
+//Arrow back to top and Enhanced UX
 
 $(document).ready(function () {
   // Show or hide the sticky footer button
@@ -56,9 +56,67 @@ $(document).ready(function () {
   // Animate the scroll to top
   $('.go-top').click(function (event) {
     event.preventDefault();
-
-    $('html, body').animate({ scrollTop: 0 }, 200);
+    $('html, body').animate({ scrollTop: 0 }, 300);
   });
+
+  // Page load animation
+  $(window).on('load', function () {
+    $('body').addClass('loaded');
+    $('.page-transition').addClass('loaded');
+  });
+
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate');
+      }
+    });
+  }, observerOptions);
+
+  // Observe elements for scroll animation
+  $('.animate-on-scroll').each(function () {
+    observer.observe(this);
+  });
+
+  // Enhanced number counting animation
+  function animateNumbers() {
+    $('.numbers-digit').each(function () {
+      const $this = $(this);
+      const target = parseInt($this.text());
+      $this.text('0');
+
+      $({ count: 0 }).animate({ count: target }, {
+        duration: 2000,
+        easing: 'swing',
+        step: function () {
+          $this.text(Math.floor(this.count).toLocaleString());
+        },
+        complete: function () {
+          $this.text(target.toLocaleString());
+        }
+      });
+    });
+  }
+
+  // Trigger number animation when numbers section is visible
+  const numbersObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateNumbers();
+        numbersObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  if ($('.numbers-area').length) {
+    numbersObserver.observe($('.numbers-area')[0]);
+  }
 });
 
 //Clipboard js

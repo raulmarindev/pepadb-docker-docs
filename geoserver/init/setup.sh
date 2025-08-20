@@ -40,7 +40,7 @@ retry 3 curl -v -u admin:${GEOSERVER_ADMIN_PASSWORD} -XPOST -H "Content-type: ap
   -d "<dataStore>
         <name>pepadb_store</name>
         <connectionParameters>
-          <host>postgres</host>
+          <host>pepadb_postgres</host>
           <port>5432</port>
           <database>${POSTGRES_DB}</database>
           <schema>pepadb</schema>

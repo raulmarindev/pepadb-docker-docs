@@ -59,7 +59,7 @@ const attributeMapping = {
 
 // CSV ATTRIBUTES DOWNLOAD
 
-const BASE_URL = 'https://49.12.13.128';
+const BASE_URL = '';
 
 // Function to download CSV
 async function downloadCSV(featureId) {
@@ -136,26 +136,19 @@ function handleDataLoadError(error) {
     console.error('Error loading data:', error);
     hideLoading();
 
-    // Determine specific error message
-    let errorMessage = 'Unable to load data. ';
-
-    if (error.name === 'TypeError' && error.message.includes('Failed to fetch')) {
-        errorMessage += 'Cannot connect to the server. Please check your internet connection or try again later.';
-    } else if (error.message.includes('NetworkError')) {
-        errorMessage += 'Network error occurred. This might be due to CORS policy or server configuration.';
-    } else if (error.message.includes('HTTP error!')) {
-        errorMessage += 'Server returned an error. Please verify the GeoServer service is running.';
-    } else {
-        errorMessage += 'An unexpected error occurred. Please try again later.';
-    }
-
-    // Show error message to user
+    // Show user-friendly error message
     const errorControl = L.control({ position: 'topright' });
     errorControl.onAdd = function () {
         const div = L.DomUtil.create('div', 'error-message');
         div.innerHTML = `<div class="alert alert-warning" role="alert">
-            ${errorMessage}
-            <br><small class="text-muted">Technical details: ${error.message}</small>
+            <strong>Unable to load map data</strong><br>
+            We're having trouble connecting to our servers right now. 
+            <br><br>
+            <small>Please try refreshing the page or check back in a few minutes.</small>
+            <br><br>
+            <button class="btn btn-sm btn-secondary" onclick="location.reload()">
+                <i class="fas fa-refresh"></i> Refresh Page
+            </button>
         </div>`;
         return div;
     };
@@ -450,13 +443,32 @@ function addGeoJSONLayerFromFile(file) {
 
 //MATERIAL FILTER
 
-// JavaScript code for handling the filter panel and map logic
-document.getElementById('filterIcon').addEventListener('click', function () {
+// JavaScript code for handling the filter panel and map logic with accessibility
+function toggleFilterPanel() {
     var filterPanel = document.getElementById('filterPanel');
-    if (filterPanel.style.display === 'none' || filterPanel.style.display === '') {
-        filterPanel.style.display = 'block';
-    } else {
+    var isVisible = filterPanel.style.display === 'block';
+
+    if (isVisible) {
         filterPanel.style.display = 'none';
+        filterPanel.setAttribute('aria-hidden', 'true');
+    } else {
+        filterPanel.style.display = 'block';
+        filterPanel.setAttribute('aria-hidden', 'false');
+        // Focus first input for keyboard users
+        var firstCheckbox = filterPanel.querySelector('input[type="checkbox"]');
+        if (firstCheckbox) {
+            firstCheckbox.focus();
+        }
+    }
+}
+
+document.getElementById('filterIcon').addEventListener('click', toggleFilterPanel);
+
+// Add keyboard support for filter icon
+document.getElementById('filterIcon').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFilterPanel();
     }
 });
 
