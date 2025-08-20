@@ -354,31 +354,39 @@ UNION ALL
 SELECT 'xrf' as table_name, COUNT(*) as record_count FROM pepadb.xrf;
 
 -- CREATE DERIVED TABLES FOR WEB APPLICATIONS
--- 1. CONTINGENCY TABLE (for GeoViewer) - adapted to new structure
+-- 1. CONTINGENCY TABLE (for GeoViewer) - converted to optimized view with case-insensitive material matching
 DROP TABLE IF EXISTS pepadb.contingency_table;
 
-CREATE TABLE pepadb.contingency_table AS 
+-- Create performance indexes for the view
+CREATE INDEX IF NOT EXISTS idx_full_joint_site_structure ON pepadb.full_joint(id_site, id_structure);
+CREATE INDEX IF NOT EXISTS idx_full_joint_geom_point ON pepadb.full_joint USING GIST(geom_point);
+CREATE INDEX IF NOT EXISTS idx_recsha_site_structure ON pepadb.recsha(id_site, "id_structure.x");
+CREATE INDEX IF NOT EXISTS idx_recsha_raw_material_upper ON pepadb.recsha(UPPER("raw.material"));
+
+-- Create optimized view with case-insensitive material matching
+CREATE VIEW pepadb.contingency_table AS 
 SELECT
-    fj.id_structure as id,                    -- OLD: id (structure ID)
-    fj.Structure as structure,                -- OLD: structure
-    fj.Admin0 as country,                     -- OLD: country  
-    fj.admin1,                                -- OLD: adm1
-    fj.admin2,                                -- OLD: adm2
-    fj.SPD as millennium,                     -- OLD: millennium
-    fj.Type as struc_type,                    -- OLD: struc_type
-    COUNT(CASE WHEN r."raw.material" = 'Amber' THEN 1 END) AS Amber,
-    COUNT(CASE WHEN r."raw.material" = 'Bone' THEN 1 END) AS Bone,
-    COUNT(CASE WHEN r."raw.material" = 'Ceramic' THEN 1 END) AS Ceramic,
-    COUNT(CASE WHEN r."raw.material" = 'Coral' THEN 1 END) AS Coral,
-    COUNT(CASE WHEN r."raw.material" = 'Fossil' THEN 1 END) AS Fossil,
-    COUNT(CASE WHEN r."raw.material" = 'Ivory' THEN 1 END) AS Ivory,
-    COUNT(CASE WHEN r."raw.material" = 'Lignite' THEN 1 END) AS Lignite,
-    COUNT(CASE WHEN r."raw.material" = 'Rock' THEN 1 END) AS Rock,
-    COUNT(CASE WHEN r."raw.material" = 'Seed' THEN 1 END) AS Seed,
-    COUNT(CASE WHEN r."raw.material" = 'Shell' THEN 1 END) AS Shell,
-    COUNT(CASE WHEN r."raw.material" = 'Wood' THEN 1 END) AS Wood,
-    COUNT(*) AS n_items,                      -- OLD: total count
-    fj.geom_point as geom                     -- OLD: geom
+    fj.id_structure as id,                    -- Structure ID
+    fj.Structure as structure,                -- Structure name
+    fj.Admin0 as country,                     -- Country  
+    fj.admin1,                                -- Administrative level 1
+    fj.admin2,                                -- Administrative level 2
+    fj.SPD as millennium,                     -- Millennium
+    fj.Type as struc_type,                    -- Structure type
+    -- Use FILTER clause for better performance and case-insensitive matching
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'AMBER') AS amber,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'BONE') AS bone,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'CERAMIC') AS ceramic,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'CORAL') AS coral,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'FOSSIL') AS fossil,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'IVORY') AS ivory,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'LIGNITE') AS lignite,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'ROCK') AS rock,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'SEED') AS seed,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'SHELL') AS shell,
+    COUNT(*) FILTER (WHERE UPPER(r."raw.material") = 'WOOD') AS wood,
+    COUNT(r.id_inv) AS n_items,               -- Count only non-null artifacts
+    fj.geom_point as geom                     -- Geometry
 FROM pepadb.full_joint fj
 LEFT JOIN pepadb.recsha r ON fj.id_site = r.id_site AND fj.id_structure = r."id_structure.x"
 GROUP BY fj.id_structure, fj.Structure, fj.Admin0, fj.admin1, fj.admin2, fj.SPD, fj.Type, fj.geom_point;
@@ -443,3 +451,18 @@ SELECT 'Geometry Check' as test_name,
        COUNT(*) as total_sites,
        COUNT(geom_point) as sites_with_geometry
 FROM pepadb.full_joint;
+
+-- Test the new contingency_table view performance and data integrity
+SELECT 'Contingency View Check' as test_name,
+       COUNT(*) as total_structures,
+       SUM(n_items) as total_artifacts,
+       COUNT(CASE WHEN geom IS NOT NULL THEN 1 END) as structures_with_geometry,
+       SUM(amber + bone + ceramic + coral + fossil + ivory + lignite + rock + seed + shell + wood) as material_count_sum
+FROM pepadb.contingency_table;
+
+-- Check case-insensitive material matching effectiveness
+SELECT 'Case Sensitivity Test' as test_name,
+       COUNT(DISTINCT UPPER("raw.material")) as unique_materials_upper,
+       COUNT(DISTINCT "raw.material") as unique_materials_original
+FROM pepadb.recsha 
+WHERE "raw.material" IS NOT NULL;

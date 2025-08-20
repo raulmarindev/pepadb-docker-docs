@@ -4,6 +4,8 @@ CREATE USER reader WITH PASSWORD :'reader_password';
 GRANT USAGE ON SCHEMA pepadb TO reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA pepadb TO reader;
 GRANT SELECT ON ALL SEQUENCES IN SCHEMA pepadb TO reader;
+-- Grant permissions on views specifically
+GRANT SELECT ON ALL TABLES IN SCHEMA pepadb TO reader;
 ALTER DEFAULT PRIVILEGES IN SCHEMA pepadb GRANT SELECT ON TABLES TO reader;
 
 -- Create editor user for admin access

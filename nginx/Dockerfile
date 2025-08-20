@@ -49,8 +49,8 @@ COPY certs/ /etc/nginx/certs/
 
 # Set permissions
 RUN chmod -R 755 /usr/share/nginx/html \
-    && chmod 600 /etc/nginx/certs/nginx-selfsigned.key \
-    && chmod 644 /etc/nginx/certs/nginx-selfsigned.crt
+    && chmod 600 /etc/nginx/certs/privkey.pem \
+    && chmod 644 /etc/nginx/certs/fullchain.pem
 
 # Start both PHP-FPM and Nginx
 CMD php-fpm8.4 && nginx -g "daemon off;"

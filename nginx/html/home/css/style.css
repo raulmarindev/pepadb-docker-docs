@@ -958,11 +958,27 @@ body::after {
 .carousel-fund {
   padding-top: 20px;
   padding-bottom: 30px;
-  width: 70%;
+  width: 80%;
+  max-width: 900px;
   margin: auto;
   position: relative;
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+}
+
+/* Respect user's reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation: none;
+  }
+
+  .logo-group {
+    position: static;
+  }
+
+  .carousel-fund img {
+    opacity: 1;
+  }
 }
 
 .carousel-fund::before {
@@ -980,63 +996,55 @@ body::after {
 
 .carousel-track {
   display: flex;
-  width: 700%;
-  animation: step-logos 30s infinite;
+  width: 200%;
+  animation: group-logos 8s infinite;
   will-change: transform;
+}
+
+/* Group container for 3-logo display */
+.logo-group {
+  display: flex;
+  width: 50%;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 0 2rem;
+  min-height: 120px;
 }
 
 .carousel-slide {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(100% / 7);
+  width: calc(100% / 3);
   flex-shrink: 0;
+  min-height: 120px;
 }
 
 .carousel-fund img {
-  height: 80px;
-  max-width: 150px;
+  height: 100px;
+  max-width: 180px;
   object-fit: contain;
   flex-shrink: 0;
   opacity: 1;
   transition: none;
+  min-width: 120px;
 }
 
-@keyframes step-logos {
+@keyframes group-logos {
 
   0%,
-  14.28% {
+  40% {
     transform: translateX(0);
   }
 
-  14.29%,
-  28.57% {
-    transform: translateX(calc(-100% / 7));
+  45%,
+  95% {
+    transform: translateX(-50%);
   }
 
-  28.58%,
-  42.85% {
-    transform: translateX(calc(-200% / 7));
-  }
-
-  42.86%,
-  57.14% {
-    transform: translateX(calc(-300% / 7));
-  }
-
-  57.15%,
-  71.42% {
-    transform: translateX(calc(-400% / 7));
-  }
-
-  71.43%,
-  85.71% {
-    transform: translateX(calc(-500% / 7));
-  }
-
-  85.72%,
   100% {
-    transform: translateX(calc(-600% / 7));
+    transform: translateX(0);
   }
 }
 
@@ -1047,13 +1055,18 @@ body::after {
     padding: 15px 10px 25px 10px;
   }
 
+  .logo-group {
+    padding: 0 1rem;
+  }
+
   .carousel-fund img {
-    height: 60px;
-    max-width: 120px;
+    height: 75px;
+    max-width: 140px;
+    min-width: 90px;
   }
 
   .carousel-track {
-    animation-duration: 24s;
+    animation-duration: 10s;
   }
 }
 
@@ -1063,13 +1076,18 @@ body::after {
     padding: 10px 5px 20px 5px;
   }
 
+  .logo-group {
+    padding: 0 0.5rem;
+  }
+
   .carousel-fund img {
-    height: 50px;
-    max-width: 100px;
+    height: 65px;
+    max-width: 120px;
+    min-width: 80px;
   }
 
   .carousel-track {
-    animation-duration: 18s;
+    animation-duration: 8s;
   }
 }
 
