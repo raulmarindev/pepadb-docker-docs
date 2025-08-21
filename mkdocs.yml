@@ -1,0 +1,55 @@
+site_name: PEPAdb Documentation
+site_description: 'Documentación técnica y de usuario para el proyecto PEPAdb.'
+repo_url: https://github.com/SF-Tec/pepadb-docker
+edit_uri: ''
+
+theme:
+  name: material
+  language: es
+  palette:
+    - scheme: default
+      primary: 'indigo'
+      accent: 'indigo'
+    - scheme: slate
+      primary: 'indigo'
+      accent: 'indigo'
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+  # logo: assets/pepa_footer.png
+  # favicon: assets/pepa_footer.png
+
+# extra_css:
+#   - stylesheets/extra.css
+
+nav:
+  - 'Inicio': 'index.md'
+  - 'Manuales de Usuario':
+      - 'Guía de Navegación': 'manuales-usuario/guia-navegacion-web.md'
+      - 'Guía de Descarga': 'manuales-usuario/guia-descarga-datos.md'
+      - 'Manual del Geoviewer': 'manuales-usuario/manual-geoviewer.md'
+      - 'Manual de la Base de Datos': 'manuales-usuario/manual-base-datos.md'
+  - 'Administración del Sistema':
+      - 'Despliegue Inicial': 'manuales-administracion/despliegue-inicial.md'
+      - 'Configuración del Servidor': 'manuales-administracion/configuracion-servidor.md'
+      - 'Configuración de Docker': 'manuales-administracion/configuracion-docker.md'
+      - 'Configuración SSL': 'manuales-administracion/configuracion-ssl.md'
+      - 'Actualizaciones': 'manuales-administracion/actualizaciones.md'
+      - 'Backup y Recuperación': 'manuales-administracion/backup-recuperacion.md'
+      - 'Monitoreo del Sistema': 'manuales-administracion/monitoreo-sistema.md'
+      - 'Procedimientos de Emergencia': 'manuales-administracion/procedimientos-emergencia.md'
+  - 'Gestión de Datos':
+      - 'Guía de Gestión': 'gestion-datos/guia-gestion-datos.md'
+      - 'Estructura de la Base de Datos': 'gestion-datos/estructura-base-datos.md'
+  - 'Mantenimiento':
+      - 'Mantenimiento Rutinario': 'manuales-tecnicos/mantenimiento-rutinario.md'
+  - 'Soporte':
+      - 'Contacto y Soporte': 'contacto-soporte.md'
+  - 'Resumen Documentación': 'RESUMEN-DOCUMENTACION.md'

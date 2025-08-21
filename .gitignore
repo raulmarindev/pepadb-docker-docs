@@ -71,4 +71,7 @@ ENV/
 *.bak
 *.backup
 *.[Bb]ak
-*.old 
+*.old
+
+# MkDocs
+site/ 
